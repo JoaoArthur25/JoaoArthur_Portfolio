@@ -133,11 +133,12 @@ const resources = {
       },
       tech: {
         title: "Stack",
-        interface: "interface",
-        server: "servidor",
-        ops: "operação",
+        hint: "Puxe uma carta.",
+        interface: "Interface",
+        server: "Servidor",
+        ops: "Operação",
         ai: "IA",
-        kg: "grafos de conhecimento",
+        kg: "Grafos de conhecimento",
       },
       about: {
         eyebrow: "Quem faz",
@@ -290,11 +291,12 @@ const resources = {
       },
       tech: {
         title: "Stack",
-        interface: "interface",
-        server: "server",
-        ops: "operations",
+        hint: "Pull a card.",
+        interface: "Interface",
+        server: "Server",
+        ops: "Operations",
         ai: "AI",
-        kg: "knowledge graphs",
+        kg: "Knowledge graphs",
       },
       about: {
         eyebrow: "The person behind it",

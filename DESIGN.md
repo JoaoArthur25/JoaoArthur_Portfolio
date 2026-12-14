@@ -31,6 +31,7 @@ Grenze Gotisch só nos títulos; Grenze em todo o resto.
 | Tecnologias na carta | Grenze 500 | 16.5px | 16.5px | 1.15 | 0 |
 | Nome do projeto | Grenze Gotisch 600 | 40px | clamp(44px, 4.4vw, 64px) | 0.95 | -0.01em |
 | Nome do serviço | Grenze Gotisch 600 | 32px | clamp(40px, 3.6vw, 52px) | 0.95 | -0.01em |
+| Nome da tecnologia | Grenze 600 | 17px | 25px | 1.2 | 0 |
 
 Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com ela. Na carta aberta (Projetos), cada papel vale pelo próprio tamanho, sem escala.
 
@@ -47,6 +48,7 @@ Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com 
 | Peça apagada na janela (pergunta não escolhida, nó do grafo, núcleo fora do ar) | branco a 8% (`--lane-bg`) com texto branco; acesa: cor forte com texto #101d4a | Janelas da Pesquisa |
 | Linha na janela (ligação do grafo, anel do núcleo) | branco a 30% (`--line-idle`); acesa: cor forte | Janelas da Pesquisa |
 | Serviço (linha da lista) | fechado: branco a 8% (`--lane-bg`) com texto branco; escolhido: cor forte da primeira carta que ele levanta, com texto #101d4a; com o mouse em cima de um fechado: branco com texto #101d4a | Lista de Serviços |
+| Tecnologia (carta da Stack) | em repouso: moldura da área com texto branco; puxada: cor forte da área com texto #101d4a; com o mouse em cima de uma não puxada: branco com texto #101d4a. Áreas: interface usa as cores de chess; operação, bot; servidor, crm; IA, ic | Colunas da Stack |
 | Luz da mesa sem carta | #24508f | Só no brilho atrás do círculo |
 | Erro e sucesso | não se aplica | O site não tem formulário |
 
@@ -79,6 +81,10 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 - Lista de Serviços: quatro linhas com 8px entre elas, sem raio e sem borda. Espaço interno 12px (celular) e 20px 24px (desktop). A frase abre embaixo do nome, a 8px, no papel Frase de destaque, sempre com lugar para duas linhas: trocar de serviço não muda a altura da lista. O nome do serviço cabe em uma linha de 360px para cima.
 - Mão de Serviços: quatro cartas (crm, bot, chess, lps), as mesmas do topo. As que provam o serviço sobem e ficam retas, centralizadas, lado a lado, com 24px entre elas (12px no celular), na maior escala em que cabem duas, até a carta cheia. As outras ficam embaixo, a 24px (12px no celular), em 60% dessa escala, em leque: passo de 80% da largura, 4° por carta, arco de 6px (2.5px no celular); com as quatro na mão, o passo encolhe até o leque caber na coluna. No celular, as cartas ficam a 32px da legenda. Com o mouse em cima, a carta da mão sobe 12px. Nenhuma carta sai da coluna.
 - Que carta prova o quê: sistemas sob medida, crm e chess; landing pages, lps; automação de WhatsApp, bot; integrações e APIs, crm e bot. Carta em cima abre o projeto; carta na mão escolhe o primeiro serviço que ela prova.
+- Stack (paciência): casca `.deck`, título, legenda, colunas. Quatro colunas com 24px entre elas a partir de 1280px (abaixo disso "Grafos de conhecimento" não cabe na faixa). Abaixo disso, duas pilhas lado a lado (interface e operação; servidor e IA), com 12px entre elas no celular e 24px a partir de 800px, e 32px entre uma área e a de baixo. A ordem é sempre interface, operação, servidor, IA. A legenda fica a 20px do título e a 32px das colunas.
+- Coluna da Stack: símbolo da área (28px) e nome dela no papel Frase de destaque, a 8px um do outro; cartas a 12px do nome. Carta com raio 12 e contorno de 2px na cor da mesa. Faixa do nome com 44px (celular) e 56px (a partir de 800px), espaço interno lateral 12px e 20px; o corpo aberto tem 144px, com 12px livres embaixo. Cada carta avança 12px por baixo da seguinte. Há sempre uma carta aberta por coluna, no começo a última: abrir outra fecha a anterior, e a altura da coluna não muda. Só uma carta na mesa inteira fica puxada: 8px para a direita no celular, 12px a partir de 800px, girada 2°; no começo, a de PostgreSQL.
+- Corpo da carta aberta: os projetos que usam a tecnologia, um link de 44px por linha (no máximo três); sem projeto no site, o símbolo da área com 96px. Nada diz mais do que as cartas dos projetos já dizem.
+- Ordem das cartas: interface: Tailwind CSS, styled-components, TypeScript, React; operação: Backups B2, Netlify, GitHub Actions, Git, Docker; servidor: Java, NestJS, Prisma, FastAPI, Python, Node.js, PostgreSQL; IA: Grafos de conhecimento, LLMs, RAG. No celular, o nome comprido pode ocupar duas linhas dentro da faixa.
 - Raio e borda: carta com raio 12; arte da carta com raio 5. Botão sem raio e sem borda.
 - Botão: existe em um lugar só, `.btn` em `src/styles/ui.css`. Título de seção também: `.heading`.
 - Sombra (onde existe; no resto, não há): na carta, `drop-shadow(0 10px 14px rgb(4 8 30 / 0.5))`; na carta aberta, só quando empilhada, `0 -8px 24px rgb(4 8 30 / 0.45)`, para separar da carta de baixo.
@@ -107,8 +113,10 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 | Cartas de Serviços (subir, descer, levantar) | mola, rigidez 170, amortecimento 21 | mola |
 | Frase do serviço abrindo e fechando | 450ms | cubic-bezier(0.2, 0.7, 0.2, 1) |
 | Cor da linha do serviço | 250ms | linear |
+| Cartas da Stack (dar as cartas, abrir, puxar) | mola, rigidez 170, amortecimento 21; ao entrar na tela, as cartas saem do alto da coluna para o lugar, 90ms entre elas | mola |
+| Cor da carta da Stack | 250ms | linear |
 
-O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, a conversa já aparece inteira e, na Pesquisa, caminho, resposta e peça trocam sem animação; em Serviços, as cartas do primeiro serviço já nascem em cima e tudo troca na hora.
+O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, a conversa já aparece inteira e, na Pesquisa, caminho, resposta e peça trocam sem animação; em Serviços, as cartas do primeiro serviço já nascem em cima e tudo troca na hora; na Stack, as cartas já nascem no lugar e trocam na hora.
 
 ## Fica de fora
 
@@ -148,3 +156,4 @@ O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica 
 | 14/12/2026 | Serviço de IA são dois núcleos: derrubar um passa a pergunta ao outro | Aprovado pelo dono com a seção Pesquisa |
 | 14/12/2026 | Pesquisa usa a mesma carta aberta e a mesma pilha de Projetos | Aprovado pelo dono com a seção Pesquisa |
 | 14/12/2026 | Em Serviços, escolher um serviço levanta as cartas dos projetos que o provam | Escolhido pelo dono entre três formas; seção pronta aprovada por ele |
+| 14/12/2026 | Stack é um jogo de paciência: tudo se lê sem clicar, e puxar uma carta mostra os projetos que a usam | Escolhido pelo dono entre três formas; seção pronta aprovada por ele |

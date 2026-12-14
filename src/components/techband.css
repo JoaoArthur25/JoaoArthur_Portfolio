@@ -1,34 +1,99 @@
-.techband {
-  border-top: 1px solid var(--line);
-  background: var(--ink-0);
+/* A seção Stack: quatro colunas de cartas, cada carta posta por motion (TechBand.tsx). A casca: opencard.css.
+   Medidas e cores: DESIGN.md e styles/tokens.css. */
+.deck .tech .heading { margin-bottom: var(--tech-gap-hint); }
+.tech__hint {
+  margin-bottom: var(--tech-gap-grid);
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
 }
 
-.techband__inner {
+/* celular e tablet: duas pilhas lado a lado; a partir de 1280px, quatro colunas iguais */
+.tech__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tech-gap-cols); align-items: start; }
+.tech__pile { display: flex; flex-direction: column; gap: var(--tech-gap-areas); min-width: 0; }
+@media (min-width: 1280px) {
+  .tech__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tech__pile { display: contents; }
+}
+
+/* ---------- Área: símbolo e nome, depois as cartas ---------- */
+.tech__area { min-width: 0; }
+.tech__name {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: 2.25rem;
+  align-items: center;
+  gap: var(--tech-gap-name);
+  font-size: var(--t-lead-size);
+  font-weight: 500;
+  line-height: var(--t-lead-line);
 }
+.tech__symbol { flex: none; width: var(--tech-symbol); height: var(--tech-symbol); }
 
-.techband__title {
-  color: var(--brass);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* ---------- Cartas: absolutas na coluna, de altura fixa; y, altura, x e giro vêm de motion ---------- */
+.tech__cards { position: relative; margin-top: var(--tech-gap-cards); list-style: none; }
+.tech-card {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  box-shadow: 0 0 0 var(--tech-ring) var(--table); /* o contorno de 2px na cor da mesa separa uma carta da outra */
+  background: var(--tech-frame);
+  color: var(--on-table);
+  transition: background-color var(--dur-state) linear, color var(--dur-state) linear;
 }
+.tech-card.is-pulled { background: var(--tech-strong); color: var(--on-accent); }
+@media (hover: hover) {
+  .tech-card:not(.is-pulled):hover { background: var(--on-table); color: var(--on-accent); }
+}
+/* foco: o contorno do padrão de Serviços, em volta da carta, que sobe à frente das outras */
+.tech-card:has(> .tech-btn:focus-visible) { outline: 3px solid var(--on-table); outline-offset: 4px; z-index: 200 !important; }
 
-.techband__group {
+.tech-btn {
   display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  height: var(--tech-band);
+  padding: 0 var(--tech-pad-x);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-tech-size);
+  font-weight: 600;
+  line-height: var(--t-tech-line);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+.tech-btn[aria-disabled="true"] { cursor: default; }
+.tech-btn:focus-visible { outline: none; }
 
-.techband__label {
-  color: var(--text-3);
-  letter-spacing: 0.08em;
+/* corpo: fechado, fica oculto (sem leitura nem foco) só depois de a mola assentar */
+.tech-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: var(--tech-body);
+  padding: 0 var(--tech-pad-x) var(--sp-12);
+  visibility: hidden;
+  transition: visibility 0s linear var(--tech-hide);
 }
+.tech-card.is-open .tech-card__body { visibility: visible; transition: none; }
+.tech-card__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: inherit;
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tech-card__link:focus-visible { outline: 3px solid currentColor; outline-offset: 0; border-radius: 0; }
+/* sem projeto: o símbolo da área, grande */
+.tech-card__big { flex: none; margin: auto; width: var(--tech-symbol-big); height: var(--tech-symbol-big); }
 
-.techband__items {
-  color: var(--text-2);
-  font-size: var(--step--1);
+/* movimento reduzido: tudo troca na hora */
+@media (prefers-reduced-motion: reduce) {
+  .tech-card, .tech-card__body { transition: none; }
 }

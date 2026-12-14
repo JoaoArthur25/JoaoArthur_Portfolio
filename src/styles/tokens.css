@@ -100,6 +100,34 @@
   /* Lista de Serviços: espaço interno da linha (celular; no desktop, 20px 24px) */
   --service-pad: var(--sp-12);
 
+  /* Stack (paciência): faixa do nome, corpo aberto, quanto uma carta entra por baixo da seguinte, a puxada (celular; no desktop, ver abaixo) */
+  --t-tech-size: 17px;
+  --t-tech-line: 1.2;
+  --tech-band: 44px;
+  --tech-pad-x: 12px;
+  --tech-body: 144px;
+  --tech-peek: 12px;
+  --tech-pull-x: 8px;
+  --tech-pull-turn: 2deg;
+  --tech-ring: 2px;
+  --tech-symbol: 28px;
+  --tech-symbol-big: 96px;
+  --tech-gap-cols: 12px;
+  --tech-gap-areas: 32px;
+  --tech-gap-name: 8px;
+  --tech-gap-cards: 12px;
+  --tech-gap-hint: 20px;
+  --tech-gap-grid: 32px;
+  --tech-hide: 700ms; /* o corpo fechado some depois de a mola assentar */
+  --tech-interface-frame: var(--card-chess-frame);
+  --tech-interface-strong: var(--card-chess-glow);
+  --tech-ops-frame: var(--card-bot-frame);
+  --tech-ops-strong: var(--card-bot-glow);
+  --tech-server-frame: var(--card-crm-frame);
+  --tech-server-strong: var(--card-crm-glow);
+  --tech-ai-frame: var(--card-ic-frame);
+  --tech-ai-strong: var(--card-ic-glow);
+
   /* Janelas da Pesquisa: grafo e núcleos */
   --graph-min-h: 240px;
   --graph-line: 2px;
@@ -107,7 +135,7 @@
   --core-max: 220px;
   --core-ring-gap: 8px;
 
-  /* Movimento (a mola, 170/21, fica em Hero.tsx, Projects.tsx, Research.tsx e Services.tsx) */
+  /* Movimento (a mola, 170/21, fica em Hero.tsx, Projects.tsx, Research.tsx, Services.tsx e TechBand.tsx) */
   --dur-deal-step: 90ms;
   --dur-text: 450ms;
   --dur-circle: 1100ms;
@@ -143,5 +171,10 @@
     --open-gap: 56px;
     --graph-min-h: 220px;
     --core-ring-gap: 12px;
+    --t-tech-size: 25px;
+    --tech-band: 56px;
+    --tech-pad-x: 20px;
+    --tech-pull-x: 12px;
+    --tech-gap-cols: 24px;
   }
 }
