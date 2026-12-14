@@ -128,6 +128,18 @@
   --tech-ai-frame: var(--card-ic-frame);
   --tech-ai-strong: var(--card-ic-glow);
 
+  /* Sobre: a carta de figura (celular; no desktop, ver abaixo). A foto fica na cor natural; a cor está na moldura */
+  --figure-w: 280px;
+  --figure-ratio: 380 / 532;
+  --figure-depth: 1200px; /* perspectiva da virada */
+  --figure-j: 12cqw;
+  --figure-suit: 7cqw;
+  --figure-index-gap: 1cqw;
+  --figure-photo-w: 142.3%;
+  --figure-photo-x: -12.2%;
+  --figure-photo-y: 0%;
+  --figure-drag: 40; /* px de arrasto que viram a carta (About.tsx) */
+
   /* Janelas da Pesquisa: grafo e núcleos */
   --graph-min-h: 240px;
   --graph-line: 2px;
@@ -176,5 +188,6 @@
     --tech-pad-x: 20px;
     --tech-pull-x: 12px;
     --tech-gap-cols: 24px;
+    --figure-w: 380px;
   }
 }

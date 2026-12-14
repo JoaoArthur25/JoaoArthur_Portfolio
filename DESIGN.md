@@ -32,6 +32,7 @@ Grenze Gotisch só nos títulos; Grenze em todo o resto.
 | Nome do projeto | Grenze Gotisch 600 | 40px | clamp(44px, 4.4vw, 64px) | 0.95 | -0.01em |
 | Nome do serviço | Grenze Gotisch 600 | 32px | clamp(40px, 3.6vw, 52px) | 0.95 | -0.01em |
 | Nome da tecnologia | Grenze 600 | 17px | 25px | 1.2 | 0 |
+| Índice da carta de figura (J) | Grenze Gotisch 600 | 12% da largura da carta (34px) | 12% da largura da carta (46px) | 1 | 0 |
 
 Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com ela. Na carta aberta (Projetos), cada papel vale pelo próprio tamanho, sem escala.
 
@@ -49,6 +50,7 @@ Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com 
 | Linha na janela (ligação do grafo, anel do núcleo) | branco a 30% (`--line-idle`); acesa: cor forte | Janelas da Pesquisa |
 | Serviço (linha da lista) | fechado: branco a 8% (`--lane-bg`) com texto branco; escolhido: cor forte da primeira carta que ele levanta, com texto #101d4a; com o mouse em cima de um fechado: branco com texto #101d4a | Lista de Serviços |
 | Tecnologia (carta da Stack) | em repouso: moldura da área com texto branco; puxada: cor forte da área com texto #101d4a; com o mouse em cima de uma não puxada: branco com texto #101d4a. Áreas: interface usa as cores de chess; operação, bot; servidor, crm; IA, ic | Colunas da Stack |
+| Sobre (carta de figura) | foto na cor natural, sem filtro, tinta, mistura nem opacidade, com o fundo dela mesma; a cor fica só na moldura de cada face (crm em "O que procuro", chess em "Quem sou"), na aba do índice (mesma cor da moldura, com J e naipe em #ffffff: branco em crm 4,5 e em chess 5,7 ou mais) e no botão (cor forte da face da frente) | Carta de Sobre |
 | Luz da mesa sem carta | #24508f | Só no brilho atrás do círculo |
 | Erro e sucesso | não se aplica | O site não tem formulário |
 
@@ -85,6 +87,7 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 - Coluna da Stack: símbolo da área (28px) e nome dela no papel Frase de destaque, a 8px um do outro; cartas a 12px do nome. Carta com raio 12 e contorno de 2px na cor da mesa. Faixa do nome com 44px (celular) e 56px (a partir de 800px), espaço interno lateral 12px e 20px; o corpo aberto tem 144px, com 12px livres embaixo. Cada carta avança 12px por baixo da seguinte. Há sempre uma carta aberta por coluna, no começo a última: abrir outra fecha a anterior, e a altura da coluna não muda. Só uma carta na mesa inteira fica puxada: 8px para a direita no celular, 12px a partir de 800px, girada 2°; no começo, a de PostgreSQL.
 - Corpo da carta aberta: os projetos que usam a tecnologia, um link de 44px por linha (no máximo três); sem projeto no site, o símbolo da área com 96px. Nada diz mais do que as cartas dos projetos já dizem.
 - Ordem das cartas: interface: Tailwind CSS, styled-components, TypeScript, React; operação: Backups B2, Netlify, GitHub Actions, Git, Docker; servidor: Java, NestJS, Prisma, FastAPI, Python, Node.js, PostgreSQL; IA: Grafos de conhecimento, LLMs, RAG. No celular, o nome comprido pode ocupar duas linhas dentro da faixa.
+- Sobre (carta de figura): casca `.deck`, com os espaços padrão (96px embaixo, 56px no celular; sem espaço em cima depois da Stack; âncora em 88px). Título, depois a carta e o texto: uma coluna no celular (carta, legenda "Gire a carta." a 20px dela, texto a 32px), duas a partir de 800px (carta de 380px, 56px de intervalo, texto à direita com no máximo 640px, centrados na vertical). Carta de 280px de largura no celular e 380px no desktop, proporção 380:532 (a da carta cheia), raio 12, moldura de 10px, arte com raio 5. A foto é uma só, inteira e sempre de pé: quadrada, com 142,3% da largura da arte (a altura exata dela), a -12,2% da esquerda, com o rosto no meio e fora da aba. A carta tem duas faces com a mesma foto, que mudam só a cor da moldura e o naipe; ela vira como uma página, no eixo vertical, com perspectiva de 1200px. Aba do índice: a moldura avança sobre a arte no canto de cima à esquerda, só do tamanho do índice (espaço de 8px em volta do J, 12% da carta, e do naipe, 7% da carta, a 1% um do outro), com raio 5 no canto interno e nos dois cantos da arte que encostam nela. O texto da frente e o de trás ficam empilhados na mesma célula: trocar de lado não muda a altura da seção. Título do lado no papel Nome do projeto; linhas no papel Texto, 12px entre elas, 20px abaixo do título. Saídas sempre à vista, 32px abaixo do texto: o botão `.btn` (currículo) e os links LinkedIn, GitHub e Instagram sublinhados, no papel Link, todos com 44px de alvo; 12px e 24px entre eles. A carta inteira é o botão, com 44px ou mais. Arrasto horizontal de mais de 40px vira; a virada acompanha o dedo a 0,35° por px e a carta volta ao lugar ao soltar. Começa com "O que procuro" na frente.
 - Raio e borda: carta com raio 12; arte da carta com raio 5. Botão sem raio e sem borda.
 - Botão: existe em um lugar só, `.btn` em `src/styles/ui.css`. Título de seção também: `.heading`.
 - Sombra (onde existe; no resto, não há): na carta, `drop-shadow(0 10px 14px rgb(4 8 30 / 0.5))`; na carta aberta, só quando empilhada, `0 -8px 24px rgb(4 8 30 / 0.45)`, para separar da carta de baixo.
@@ -115,8 +118,10 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 | Cor da linha do serviço | 250ms | linear |
 | Cartas da Stack (dar as cartas, abrir, puxar) | mola, rigidez 170, amortecimento 21; ao entrar na tela, as cartas saem do alto da coluna para o lugar, 90ms entre elas | mola |
 | Cor da carta da Stack | 250ms | linear |
+| Virada da carta de Sobre (clicar, teclado ou arrasto) | mola, rigidez 170, amortecimento 21 | mola |
+| Texto de Sobre trocando | sai em 250ms; entra em 450ms (atraso de 250ms) | linear na saída; cubic-bezier(0.2, 0.7, 0.2, 1) na entrada |
 
-O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, a conversa já aparece inteira e, na Pesquisa, caminho, resposta e peça trocam sem animação; em Serviços, as cartas do primeiro serviço já nascem em cima e tudo troca na hora; na Stack, as cartas já nascem no lugar e trocam na hora.
+O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, a conversa já aparece inteira e, na Pesquisa, caminho, resposta e peça trocam sem animação; em Serviços, as cartas do primeiro serviço já nascem em cima e tudo troca na hora; na Stack, as cartas já nascem no lugar e trocam na hora; em Sobre, a carta vira e o texto troca na hora, sem acompanhar o dedo no arrasto.
 
 ## Fica de fora
 
@@ -157,3 +162,5 @@ O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica 
 | 14/12/2026 | Pesquisa usa a mesma carta aberta e a mesma pilha de Projetos | Aprovado pelo dono com a seção Pesquisa |
 | 14/12/2026 | Em Serviços, escolher um serviço levanta as cartas dos projetos que o provam | Escolhido pelo dono entre três formas; seção pronta aprovada por ele |
 | 14/12/2026 | Stack é um jogo de paciência: tudo se lê sem clicar, e puxar uma carta mostra os projetos que a usam | Escolhido pelo dono entre três formas; seção pronta aprovada por ele |
+| 14/12/2026 | Sobre é uma carta de figura: virar troca o que procuro por quem sou | Escolhido pelo dono entre três formas; seção pronta aprovada por ele |
+| 14/12/2026 | Foto na cor natural, sem tingir; uma só, sem a metade de cabeça para baixo | Pedidos do dono |
