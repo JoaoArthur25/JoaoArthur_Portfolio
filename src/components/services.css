@@ -1,54 +1,93 @@
-.services {
-  padding-block: var(--section-gap);
-  border-top: 1px solid var(--line);
-}
+/* A seção Serviços: a lista de serviços e a coluna das cartas. A face da carta: playingcard.css; a casca: opencard.css.
+   Medidas e cores: DESIGN.md e styles/tokens.css. */
+.services { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 
-.services__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  margin-top: clamp(2.5rem, 5vh, 4rem);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-
+/* ---------- Lista: quatro linhas, a escolhida na cor forte da primeira carta que ela levanta ---------- */
+.services__list { display: grid; gap: var(--sp-8); list-style: none; }
 .service {
   position: relative;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: var(--service-pad);
+  background: var(--lane-bg);
+  color: var(--on-table);
+  transition: background-color var(--dur-state) linear, color var(--dur-state) linear;
 }
-
-/* Régua de latão que cresce no hover — a microinteração da seção */
-.service::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 0;
-  background: var(--brass);
-  transition: height 0.45s var(--ease-out);
+.service.is-open { background: var(--glow); color: var(--on-accent); }
+@media (hover: hover) {
+  .service:not(.is-open):hover { background: var(--on-table); color: var(--on-accent); }
 }
-
-.service:hover::before {
-  height: 100%;
-}
-
 .service__name {
-  font-family: var(--font-display);
-  font-size: var(--step-1);
+  font-family: var(--ff-gothic);
+  font-size: var(--t-service-size);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  line-height: var(--t-service-line);
+  letter-spacing: var(--t-service-track);
+}
+.service__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* o botão ocupa a linha inteira */
+.service__btn::after { content: ""; position: absolute; inset: 0; }
+.service__btn[aria-disabled="true"] { cursor: default; }
+.service__btn:focus-visible { outline: none; }
+.service__btn:focus-visible::after { outline: 3px solid var(--on-table); outline-offset: 4px; }
+
+/* a frase abre em altura; fechada, fica oculta (sem leitura e sem foco) depois de fechar */
+.service__open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--dur-text) var(--ease-text), visibility 0s linear var(--dur-text);
+}
+.service.is-open .service__open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--dur-text) var(--ease-text); }
+.service__clip { min-height: 0; overflow: hidden; }
+/* lugar fixo de duas linhas: trocar de serviço não muda a altura da lista; largura 0 + min 100%: a frase não estica a coluna */
+.service__phrase {
+  width: 0;
+  min-width: 100%;
+  min-height: calc(2 * var(--t-lead-size) * var(--t-lead-line));
+  margin-top: var(--sp-8);
+  font-size: var(--t-lead-size);
+  font-weight: 500;
+  line-height: var(--t-lead-line);
+  text-wrap: balance;
 }
 
-.service__desc {
-  color: var(--text-2);
-  margin-top: 0.75rem;
-  max-width: 42ch;
+.services__note {
+  width: 0;
+  min-width: 100%;
+  margin-top: var(--sp-20);
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
 }
 
-@media (max-width: 720px) {
-  .services__grid {
-    grid-template-columns: 1fr;
-  }
+/* ---------- Cartas: cada uma é um só <a>, posto pelo centro (Services.tsx); a altura da coluna vem de lá ---------- */
+.services__cards { position: relative; margin-top: var(--sp-32); }
+.services__cards .card { text-decoration: none; color: inherit; }
+.services__cards .card:not([href]) { cursor: pointer; }
+.services__cards .card:focus-visible { outline: 3px solid var(--on-table); outline-offset: 4px; border-radius: var(--card-radius); }
+
+/* ---------- Desktop: título, lista e legenda à esquerda; cartas à direita, do topo do título para baixo ---------- */
+@media (min-width: 800px) {
+  .services { grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--sp-32); }
+  .services .heading { grid-area: 1 / 1; }
+  .services__list { grid-area: 2 / 1; }
+  .services__note { grid-area: 3 / 1; }
+  .services__cards { grid-area: 1 / 2 / 4 / 3; margin-top: 0; }
+}
+
+/* movimento reduzido: tudo troca na hora */
+@media (prefers-reduced-motion: reduce) {
+  .service, .service__open, .service.is-open .service__open { transition: none; }
 }

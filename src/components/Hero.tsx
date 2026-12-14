@@ -1,15 +1,15 @@
 /* O topo: "o Baralho". O recrutador escolhe por onde começar, como quem joga uma mão de cartas.
    Medidas e cores: DESIGN.md e styles/tokens.css. */
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { CARD_ART, CARD_KEYS } from "./cardArt";
+import { CARD_KEYS } from "./cardArt";
 import type { CardKey } from "./cardArt";
 import LangToggle from "./LangToggle";
+import PlayingCard, { CARD_W, tilt, untilt } from "./PlayingCard";
 import "./hero.css";
 
-const CARD_W = 230; // largura da carta cheia (--card-w); a altura é 322
 const SPRING = { type: "spring", stiffness: 170, damping: 21 } as const;
 const DEAL_STEP = 0.09; // 90ms entre uma carta e a seguinte
 const EASE_TEXT = [0.2, 0.7, 0.2, 1] as const;
@@ -23,20 +23,7 @@ const HREF: Record<CardKey, string> = {
   llm: "#pesquisa-llm",
 };
 
-type Card = { key: CardKey; name: string; phrase: string; techs: string[]; action: string; href: string };
-
-function CardFace({ card }: { card: Card }) {
-  return (
-    <span className="card__face">
-      <span className="card__name">{card.name}</span>
-      <svg className="card__art" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {CARD_ART[card.key]}
-      </svg>
-      <span className="card__techs">{card.techs.join(", ")}</span>
-      <span className="card__sheet" aria-hidden="true" />
-    </span>
-  );
-}
+type Card = { key: CardKey; name: string; phrase: string; action: string; href: string };
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -52,19 +39,10 @@ export default function Hero() {
   const projectLink = useRef<HTMLAnchorElement>(null);
 
   const cards: Card[] = CARD_KEYS.map((key) => {
-    const techs = {
-      crm: ["React", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "WhatsApp API"],
-      bot: ["Node.js", "WhatsApp API", "Webhooks"],
-      chess: ["React", "Node.js", "PostgreSQL", "bbpPairings"],
-      lps: ["React", "SEO", "Performance"],
-      ic: ["RAG", "LLMs", t("hero.graphs")],
-      llm: ["RAG", "LLMs", "Python", "FastAPI"],
-    }[key];
     return {
       key,
       name: t(`hero.cards.${key}.name`),
       phrase: t(`hero.cards.${key}.phrase`),
-      techs,
       action: t(key === "ic" ? "hero.action_research" : "hero.action"),
       href: HREF[key],
     };
@@ -93,18 +71,6 @@ export default function Hero() {
     // a carta que já está na mesa faz o mesmo que o botão ao lado dela
     if (key === played) projectLink.current?.click();
     else setPlayed(key);
-  };
-
-  const tilt = (e: ReactPointerEvent<HTMLElement>) => {
-    if (e.pointerType === "touch" || reduced) return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))}`);
-    el.style.setProperty("--my", `${Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))}`);
-  };
-  const untilt = (e: ReactPointerEvent<HTMLElement>) => {
-    e.currentTarget.style.setProperty("--mx", "0.5");
-    e.currentTarget.style.setProperty("--my", "0.5");
   };
 
   const phone = size.w < 800;
@@ -217,7 +183,7 @@ export default function Hero() {
               initial={false}
               animate={target}
               transition={reduced ? { duration: 0 } : { ...SPRING, delay: dealt && !touched.current && !played && !hover ? i * DEAL_STEP : 0 }}
-              onPointerMove={tilt}
+              onPointerMove={(e) => tilt(e, reduced)}
               onPointerLeave={(e) => {
                 untilt(e);
                 setHover(null);
@@ -255,7 +221,7 @@ export default function Hero() {
                 }}
               >
                 <span className="card__body">
-                  <CardFace card={card} />
+                  <PlayingCard card={card.key} />
                 </span>
               </motion.span>
             </motion.button>

@@ -112,23 +112,23 @@ const resources = {
         },
       },
       services: {
-        eyebrow: "O que eu faço",
         title: "Serviços",
+        note: "Escolha um serviço e abra a carta que subir.",
         s1: {
           name: "Sistemas sob medida",
-          desc: "Aplicações web completas — CRMs, painéis administrativos, plataformas internas — do banco de dados ao deploy.",
+          phrase: "CRM, painel ou plataforma interna, do banco de dados ao deploy.",
         },
         s2: {
-          name: "Landing pages de alta conversão",
-          desc: "Design responsivo, SEO e mensagem clara para transformar visita em contato no WhatsApp.",
+          name: "Landing pages",
+          phrase: "Da busca ao WhatsApp: SEO e carregamento rápido.",
         },
         s3: {
           name: "Automação de WhatsApp",
-          desc: "Bots e integrações na API oficial da Meta: atendimento 24 horas sem perder o toque humano.",
+          phrase: "Atende 24 horas pela API oficial da Meta e passa para uma pessoa.",
         },
         s4: {
           name: "Integrações e APIs",
-          desc: "Conecto seu sistema a serviços externos: pagamentos, mensageria e APIs REST de terceiros.",
+          phrase: "Ligo seu sistema a pagamentos, mensageria e outras APIs.",
         },
       },
       tech: {
@@ -269,23 +269,23 @@ const resources = {
         },
       },
       services: {
-        eyebrow: "What I do",
         title: "Services",
+        note: "Pick a service, then open the card that comes up.",
         s1: {
           name: "Custom systems",
-          desc: "Complete web applications — CRMs, admin panels, internal platforms — from database to deployment.",
+          phrase: "CRM, panel or internal tool, from database to deploy.",
         },
         s2: {
-          name: "High-conversion landing pages",
-          desc: "Responsive design, SEO and a clear message to turn visits into WhatsApp conversations.",
+          name: "Landing pages",
+          phrase: "From search to WhatsApp: SEO and fast loading.",
         },
         s3: {
           name: "WhatsApp automation",
-          desc: "Bots and integrations on Meta's official API: round-the-clock service without losing the human touch.",
+          phrase: "Answers 24/7 on Meta's official API and hands over to a person.",
         },
         s4: {
           name: "Integrations & APIs",
-          desc: "I connect your system to external services: payments, messaging and third-party REST APIs.",
+          phrase: "Your system connected to payments, messaging and APIs.",
         },
       },
       tech: {

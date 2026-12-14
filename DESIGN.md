@@ -30,6 +30,7 @@ Grenze Gotisch só nos títulos; Grenze em todo o resto.
 | Nome na carta | Grenze 600 | 25px | 25px | 1 | 0 |
 | Tecnologias na carta | Grenze 500 | 16.5px | 16.5px | 1.15 | 0 |
 | Nome do projeto | Grenze Gotisch 600 | 40px | clamp(44px, 4.4vw, 64px) | 0.95 | -0.01em |
+| Nome do serviço | Grenze Gotisch 600 | 32px | clamp(40px, 3.6vw, 52px) | 0.95 | -0.01em |
 
 Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com ela. Na carta aberta (Projetos), cada papel vale pelo próprio tamanho, sem escala.
 
@@ -41,10 +42,11 @@ Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com 
 | Texto | #ffffff | Todo texto sobre a mesa e sobre a carta |
 | Texto secundário | não há outro tom | A diferença vem de tamanho e peso |
 | Texto sobre o destaque | #101d4a | No botão e nas peças da janela (lead, balão) |
-| Destaque | cor forte da carta em foco; #ffd25f sem carta | No botão, no círculo e nas peças da janela da carta aberta |
+| Destaque | cor forte da carta em foco; #ffd25f sem carta | No botão, no círculo, nas peças da janela da carta aberta e no serviço escolhido |
 | Dentro da janela | fundo #101d4a; peças na cor forte da carta com texto #101d4a, ou brancas com texto #101d4a; demais textos brancos; as etapas do funil são faixas de altura inteira em branco a 8% (`--lane-bg`), 12px entre elas | Só na janela da carta aberta |
 | Peça apagada na janela (pergunta não escolhida, nó do grafo, núcleo fora do ar) | branco a 8% (`--lane-bg`) com texto branco; acesa: cor forte com texto #101d4a | Janelas da Pesquisa |
 | Linha na janela (ligação do grafo, anel do núcleo) | branco a 30% (`--line-idle`); acesa: cor forte | Janelas da Pesquisa |
+| Serviço (linha da lista) | fechado: branco a 8% (`--lane-bg`) com texto branco; escolhido: cor forte da primeira carta que ele levanta, com texto #101d4a; com o mouse em cima de um fechado: branco com texto #101d4a | Lista de Serviços |
 | Luz da mesa sem carta | #24508f | Só no brilho atrás do círculo |
 | Erro e sucesso | não se aplica | O site não tem formulário |
 
@@ -73,6 +75,10 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 - Seção de cartas depois de outra: sem espaço em cima; os 96px (56px no celular) de baixo da anterior já separam as duas. A âncora dela para em 88px.
 - Janela do grafo (Pesquisa): de cima para baixo, perguntas (mínimo 44px, 8px entre elas), grafo, resposta com a fonte, nota; 12px entre os blocos. Grafo com altura mínima de 240px no celular, onde avança 8px de cada lado sobre o espaço interno, e 220px no desktop, onde cresce até encher a janela. Nenhum nó a menos de 4px de outro. Nó: espaço interno 8px 12px, raio total. Linha de 2px; acesa, 3px. Trocar de pergunta não muda a altura da janela.
 - Janela dos núcleos (Serviço de IA): duas colunas em qualquer largura, 32px entre elas. Núcleo redondo de até 220px, com anel de 2px a 12px dele (8px no celular); o nome usa o papel Frase de destaque e o estado, Legenda. A peça "Pergunta" (44px) fica em cima do núcleo que responde, a 24px dele, sem tocar o anel.
+- Serviços (a mão que responde): usa a casca `.deck`, sem carta aberta e sem círculo. A partir de 800px, duas colunas com 32px entre elas: título, lista e legenda à esquerda, cartas à direita, começando na altura do título. Abaixo de 800px, uma coluna: título, lista, legenda, cartas.
+- Lista de Serviços: quatro linhas com 8px entre elas, sem raio e sem borda. Espaço interno 12px (celular) e 20px 24px (desktop). A frase abre embaixo do nome, a 8px, no papel Frase de destaque, sempre com lugar para duas linhas: trocar de serviço não muda a altura da lista. O nome do serviço cabe em uma linha de 360px para cima.
+- Mão de Serviços: quatro cartas (crm, bot, chess, lps), as mesmas do topo. As que provam o serviço sobem e ficam retas, centralizadas, lado a lado, com 24px entre elas (12px no celular), na maior escala em que cabem duas, até a carta cheia. As outras ficam embaixo, a 24px (12px no celular), em 60% dessa escala, em leque: passo de 80% da largura, 4° por carta, arco de 6px (2.5px no celular); com as quatro na mão, o passo encolhe até o leque caber na coluna. No celular, as cartas ficam a 32px da legenda. Com o mouse em cima, a carta da mão sobe 12px. Nenhuma carta sai da coluna.
+- Que carta prova o quê: sistemas sob medida, crm e chess; landing pages, lps; automação de WhatsApp, bot; integrações e APIs, crm e bot. Carta em cima abre o projeto; carta na mão escolhe o primeiro serviço que ela prova.
 - Raio e borda: carta com raio 12; arte da carta com raio 5. Botão sem raio e sem borda.
 - Botão: existe em um lugar só, `.btn` em `src/styles/ui.css`. Título de seção também: `.heading`.
 - Sombra (onde existe; no resto, não há): na carta, `drop-shadow(0 10px 14px rgb(4 8 30 / 0.5))`; na carta aberta, só quando empilhada, `0 -8px 24px rgb(4 8 30 / 0.45)`, para separar da carta de baixo.
@@ -98,8 +104,11 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 | Resposta do grafo aparecendo | 450ms | cubic-bezier(0.2, 0.7, 0.2, 1) |
 | Peça "Pergunta" trocando de núcleo | mola, rigidez 170, amortecimento 21 | mola |
 | Cor de nó, pergunta e núcleo | 250ms | linear |
+| Cartas de Serviços (subir, descer, levantar) | mola, rigidez 170, amortecimento 21 | mola |
+| Frase do serviço abrindo e fechando | 450ms | cubic-bezier(0.2, 0.7, 0.2, 1) |
+| Cor da linha do serviço | 250ms | linear |
 
-O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, a conversa já aparece inteira e, na Pesquisa, caminho, resposta e peça trocam sem animação.
+O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, a conversa já aparece inteira e, na Pesquisa, caminho, resposta e peça trocam sem animação; em Serviços, as cartas do primeiro serviço já nascem em cima e tudo troca na hora.
 
 ## Fica de fora
 
@@ -138,3 +147,4 @@ O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica 
 | 14/12/2026 | Grafo da Pesquisa usa os projetos do próprio site, com a fonte em link e uma pergunta sem resposta | Aprovado pelo dono com a seção Pesquisa |
 | 14/12/2026 | Serviço de IA são dois núcleos: derrubar um passa a pergunta ao outro | Aprovado pelo dono com a seção Pesquisa |
 | 14/12/2026 | Pesquisa usa a mesma carta aberta e a mesma pilha de Projetos | Aprovado pelo dono com a seção Pesquisa |
+| 14/12/2026 | Em Serviços, escolher um serviço levanta as cartas dos projetos que o provam | Escolhido pelo dono entre três formas; seção pronta aprovada por ele |

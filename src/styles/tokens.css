@@ -58,6 +58,9 @@
   --t-project-name-size: 40px;
   --t-project-name-line: 0.95;
   --t-project-name-track: -0.01em;
+  --t-service-size: 32px;
+  --t-service-line: 0.95;
+  --t-service-track: -0.01em;
 
   /* Espaço: escala única */
   --sp-8: 8px;
@@ -94,6 +97,9 @@
   --stack-h: 600px;
   --stack-shadow: 0 -8px 24px rgb(4 8 30 / 0.45);
 
+  /* Lista de Serviços: espaço interno da linha (celular; no desktop, 20px 24px) */
+  --service-pad: var(--sp-12);
+
   /* Janelas da Pesquisa: grafo e núcleos */
   --graph-min-h: 240px;
   --graph-line: 2px;
@@ -101,7 +107,7 @@
   --core-max: 220px;
   --core-ring-gap: 8px;
 
-  /* Movimento (a mola, 170/21, fica em Hero.tsx, Projects.tsx e Research.tsx) */
+  /* Movimento (a mola, 170/21, fica em Hero.tsx, Projects.tsx, Research.tsx e Services.tsx) */
   --dur-deal-step: 90ms;
   --dur-text: 450ms;
   --dur-circle: 1100ms;
@@ -130,6 +136,8 @@
     --t-caption-size: 18px;
     --t-subtitle-size: 22px;
     --t-project-name-size: clamp(44px, 4.4vw, 64px);
+    --t-service-size: clamp(40px, 3.6vw, 52px);
+    --service-pad: var(--sp-20) var(--sp-24);
     --margin-x: 56px;
     --open-pad: 32px;
     --open-gap: 56px;

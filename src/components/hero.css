@@ -73,58 +73,6 @@
 /* o botão em si vive em styles/ui.css; aqui só o lugar dele */
 .table__info .btn { margin-top: var(--sp-12); }
 
-.card {
-  --mx: 0.5;
-  --my: 0.5;
-  position: absolute;
-  left: 0;
-  top: calc(var(--card-h) / -2);
-  width: var(--card-w);
-  height: var(--card-h);
-  perspective: 900px;
-  touch-action: pan-y;
-  user-select: none;
-}
-.card__drag { display: block; height: 100%; }
-.card__body {
-  display: block;
-  height: 100%;
-  transform: rotateY(calc((var(--mx) - 0.5) * 26deg)) rotateX(calc((0.5 - var(--my)) * 26deg));
-  transition: transform var(--dur-tilt) ease-out;
-  filter: var(--card-shadow);
-}
-.card__face {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: var(--card-pad);
-  overflow: hidden;
-  border-radius: var(--card-radius);
-  background: var(--frame);
-  color: var(--on-table);
-  text-align: left;
-}
-.card__name { padding: 2px 4px 8px; font-size: var(--t-card-name-size); font-weight: 600; line-height: var(--t-card-name-line); white-space: nowrap; }
-.card__art { width: 100%; height: var(--card-art-h); flex: none; border-radius: var(--card-art-radius); }
-.card__techs { flex: 1; align-content: center; padding: 4px 4px 0; font-size: var(--t-card-techs-size); font-weight: 500; line-height: var(--t-card-techs-line); }
-/* folha holográfica: só na carta em foco, e acompanha o cursor */
-.card__sheet {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  mix-blend-mode: color-dodge;
-  background:
-    radial-gradient(circle at calc(var(--mx) * 100%) calc(var(--my) * 100%), rgb(255 255 255 / 0.55), transparent 46%),
-    repeating-linear-gradient(115deg, #ff5a7a55 0 5%, #ffd25f55 9%, #5be0a055 14%, #4fb4ff55 19%, #b57aff55 24%, #ff5a7a55 29%);
-  background-size: 100% 100%, 300% 300%;
-  background-position: 0 0, calc(var(--mx) * 100%) calc(var(--my) * 100%);
-  transition: opacity var(--dur-sheet);
-  /* a folha some aos poucos, da metade da carta até a faixa das tecnologias; sem folha nessa faixa das tecnologias: o branco do texto precisa de 4,5 de contraste */
-  --sheet-end: calc(var(--card-pad) + 35px + var(--card-art-h));
-  mask-image: linear-gradient(to bottom, #000 45%, transparent var(--sheet-end));
-}
-.card:hover .card__sheet, .card.is-played .card__sheet { opacity: 0.6; }
 .table :focus-visible { outline: 3px solid var(--on-table); outline-offset: 4px; border-radius: var(--card-radius); }
 
 .table__burst { position: absolute; z-index: 1; pointer-events: none; }
