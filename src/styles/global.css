@@ -1,6 +1,7 @@
 /* ============================================================
    Tokens
    ============================================================ */
+/* Visual antigo: sai conforme cada seção migra para tokens.css. */
 :root {
   /* Cor — tinta profunda + latão */
   --ink-0: #0b101b; /* fundo mais profundo (hero, footer) */

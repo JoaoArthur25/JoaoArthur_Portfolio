@@ -1,0 +1,126 @@
+/* Espelho do DESIGN.md. Mudou lá, muda aqui. Celular primeiro; desktop a partir de 800px. */
+:root {
+  /* Cor */
+  --table: #101d4a;
+  --on-table: #ffffff;
+  --on-accent: #101d4a;
+  --window-bg: #101d4a; /* dentro da janela da carta aberta */
+  --window-chess-bg: #f1f5f9; /* fundo do próprio print do Chess Admin, abaixo da tabela */
+  --lane-bg: rgb(255 255 255 / 0.08); /* faixa de cada etapa do funil */
+  --accent-default: #ffd25f;
+  --table-glow-idle: #24508f; /* luz atrás do círculo, sem carta jogada */
+
+  --card-crm-frame: #c35526;
+  --card-crm-glow: #ffb054;
+  --card-crm-light: #e8652d;
+  --card-bot-frame: #0a847c;
+  --card-bot-glow: #4fe0c8;
+  --card-bot-light: #0b938a;
+  --card-chess-frame: #3558e0;
+  --card-chess-glow: #a9c4ff;
+  --card-chess-light: #3558e0;
+  --card-lps-frame: #1f78ad;
+  --card-lps-glow: #ffe27a;
+  --card-lps-light: #1f78ad;
+  --card-ic-frame: #7a3fe0;
+  --card-ic-glow: #d9c6ff;
+  --card-ic-light: #7a3fe0;
+  --card-llm-frame: #1b8668;
+  --card-llm-glow: #ff9b6b;
+  --card-llm-light: #1d8f6f;
+
+  /* Famílias */
+  --ff-gothic: "Grenze Gotisch", serif;
+  --ff-grenze: "Grenze", serif;
+
+  /* Tipografia: tamanho, linha, espaço entre letras */
+  --t-title-size: 54px;
+  --t-title-line: 0.82;
+  --t-title-track: -0.01em;
+  --t-section-size: 44px;
+  --t-section-line: 0.9;
+  --t-section-track: -0.01em;
+  --t-lead-size: 20px;
+  --t-lead-line: 1.2;
+  --t-text-size: 19px;
+  --t-text-line: 1.4;
+  --t-link-size: 19px;
+  --t-link-line: 1.2;
+  --t-caption-size: 17px;
+  --t-caption-line: 1.2;
+  --t-subtitle-size: 18px;
+  --t-subtitle-line: 1.25;
+  --t-card-name-size: 25px;
+  --t-card-name-line: 1;
+  --t-card-techs-size: 16.5px;
+  --t-card-techs-line: 1.15;
+  --t-project-name-size: 40px;
+  --t-project-name-line: 0.95;
+  --t-project-name-track: -0.01em;
+
+  /* Espaço: escala única */
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-56: 56px;
+  --sp-96: 96px;
+
+  /* Grade */
+  --margin-x: 20px;
+  --content-max: 1200px;
+  --top-min-height: 620px;
+  --tap-min: 44px;
+
+  /* Carta (tamanho cheio) */
+  --card-w: 230px;
+  --card-h: 322px;
+  --card-pad: 10px;
+  --card-art-h: 206px;
+  --card-art-radius: 5px;
+  --card-radius: 12px;
+  --card-shadow: drop-shadow(0 10px 14px rgb(4 8 30 / 0.5));
+
+  /* Carta aberta (um projeto na seção Projetos) */
+  --open-min-h: 600px;
+  --open-frame: 12px;
+  --open-pad: 20px;
+  --open-gap: 32px;
+  --window-h-phone: 300px;
+  --stack-top: 88px;
+  --stack-step: 12px;
+  --stack-h: 600px;
+  --stack-shadow: 0 -8px 24px rgb(4 8 30 / 0.45);
+
+  /* Movimento (a mola, 170/21, fica em Hero.tsx e Projects.tsx) */
+  --dur-deal-step: 90ms;
+  --dur-text: 450ms;
+  --dur-circle: 1100ms;
+  --dur-glow: 600ms;
+  --dur-burst: 950ms;
+  --dur-tilt: 160ms;
+  --dur-sheet: 250ms;
+  --dur-menu: 200ms;
+  --dur-bubble: 450ms;
+  --bubble-step: 140ms;
+  --ease-text: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-circle: cubic-bezier(0.3, 0, 0.1, 1);
+  --ease-burst: cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+
+@media (min-width: 800px) {
+  :root {
+    --t-title-size: clamp(60px, 7.4vw, 112px);
+    --t-section-size: 72px;
+    --t-lead-size: clamp(26px, 2.3vw, 34px);
+    --t-text-size: 22px;
+    --t-link-size: 22px;
+    --t-caption-size: 18px;
+    --t-subtitle-size: 22px;
+    --t-project-name-size: clamp(44px, 4.4vw, 64px);
+    --margin-x: 56px;
+    --open-pad: 32px;
+    --open-gap: 56px;
+  }
+}

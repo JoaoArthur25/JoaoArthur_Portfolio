@@ -1,24 +1,30 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import LangToggle from "./LangToggle";
 import "./nav.css";
 
+const NAV_HEIGHT = 68;
+
 export default function Nav() {
-  const { t, i18n } = useTranslation();
-  const [scrolled, setScrolled] = useState(false);
-  const lang = i18n.resolvedLanguage ?? "pt";
+  const { t } = useTranslation();
+  // enquanto a mesa do topo está na tela, o menu não aparece e não recebe foco
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const top = document.getElementById("top");
+    if (!top) return;
+    const observer = new IntersectionObserver(([entry]) => setShown(!entry.isIntersecting), {
+      rootMargin: `-${NAV_HEIGHT}px 0px 0px 0px`,
+    });
+    observer.observe(top);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
+    <header className={`nav ${shown ? "nav--shown" : ""}`}>
       <div className="nav__inner container">
         <a href="#top" className="nav__brand">
-          joão arthur<span className="nav__brand-dot">.</span>
+          João Arthur
         </a>
         <nav className="nav__links" aria-label="Seções">
           <a href="#projetos">{t("nav.projects")}</a>
@@ -27,21 +33,7 @@ export default function Nav() {
           <a href="#sobre">{t("nav.about")}</a>
           <a href="#contato">{t("nav.contact")}</a>
         </nav>
-        <div className="nav__lang mono" role="group" aria-label="Idioma">
-          <button
-            className={lang.startsWith("pt") ? "is-active" : ""}
-            onClick={() => i18n.changeLanguage("pt")}
-          >
-            PT
-          </button>
-          <span aria-hidden="true">/</span>
-          <button
-            className={lang.startsWith("en") ? "is-active" : ""}
-            onClick={() => i18n.changeLanguage("en")}
-          >
-            EN
-          </button>
-        </div>
+        <LangToggle />
       </div>
     </header>
   );

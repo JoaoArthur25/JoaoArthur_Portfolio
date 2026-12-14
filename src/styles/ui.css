@@ -1,0 +1,26 @@
+/* Peças compartilhadas: existem em um lugar só (DESIGN.md). Medidas vêm de tokens.css. */
+
+/* Botão: fundo na cor de destaque da carta (--accent), texto #101d4a, sem raio e sem borda */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: var(--sp-12) var(--sp-24);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--t-link-size);
+  font-weight: 600;
+  line-height: var(--t-link-line);
+  text-decoration: none;
+  transition: background var(--dur-sheet);
+}
+.btn:hover { background: var(--on-table); }
+
+/* Título de seção */
+.heading {
+  font-family: var(--ff-gothic);
+  font-size: var(--t-section-size);
+  font-weight: 600;
+  line-height: var(--t-section-line);
+  letter-spacing: var(--t-section-track);
+}

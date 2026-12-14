@@ -19,7 +19,7 @@ export default function Research() {
         <div className="research__grid">
           {items.map(({ key, tags }, idx) => (
             <Reveal key={key} delay={idx * 0.1} className="research__cell">
-              <article className="research__card">
+              <article className="research__card" id={`pesquisa-${key}`}>
                 <p className="research__badge mono">{t(`research.${key}.badge`)}</p>
                 <h3 className="case__name">{t(`research.${key}.name`)}</h3>
                 <p className="case__desc">{t(`research.${key}.desc`)}</p>

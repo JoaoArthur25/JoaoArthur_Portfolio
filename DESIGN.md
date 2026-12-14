@@ -1,0 +1,128 @@
+# Design — Portfólio João Arthur
+
+**Para quem e para quê:** recrutador de estágio e cliente de software chegam por link de currículo, LinkedIn ou GitHub e precisam abrir um projeto (daí, currículo ou contato).
+**Ideia em uma frase:** o recrutador escolhe por onde começar, como quem joga uma mão de cartas; cada carta é um projeto real e a ilustração diz o que ele faz.
+**Assinatura:** a carta jogada no centro do círculo, que muda a cor da mesa. O resto fica quieto em volta dela.
+
+Os valores abaixo vivem em `src/styles/tokens.css`. Mudou aqui, muda lá.
+
+## Referências
+
+| Referência | O que aproveitar | O que ignorar |
+|---|---|---|
+| Protótipo `?variant=F`, aprovado em 13/12/2026 | Tudo: posições, molas, arrasto, círculo, estouro, folha holográfica | A barra de alternância de variantes |
+| Site anterior | Fatos e textos dos projetos | Latão, tabuleiro, etiqueta em mono acima do título |
+
+## Tipografia
+
+Grenze Gotisch só nos títulos; Grenze em todo o resto.
+
+| Papel | Família e peso | Celular | Desktop | Altura de linha | Espaço entre letras |
+|---|---|---|---|---|---|
+| Título principal | Grenze Gotisch 600 | 54px | clamp(60px, 7.4vw, 112px) | 0.82 | -0.01em |
+| Título de seção | Grenze Gotisch 600 | 44px | 72px | 0.9 | -0.01em |
+| Frase de destaque | Grenze 500 | 20px | clamp(26px, 2.3vw, 34px) | 1.2 | 0 |
+| Texto | Grenze 400 | 19px | 22px | 1.4 | 0 |
+| Link | Grenze 500 | 19px | 22px | 1.2 | 0 |
+| Botão | Grenze 600 | 19px | 22px | 1.2 | 0 |
+| Legenda e dado | Grenze 500 | 17px | 18px | 1.2 | 0 |
+| Subtítulo do topo | Grenze 400 | 18px | 22px | 1.25 | 0 |
+| Nome na carta | Grenze 600 | 25px | 25px | 1 | 0 |
+| Tecnologias na carta | Grenze 500 | 16.5px | 16.5px | 1.15 | 0 |
+| Nome do projeto | Grenze Gotisch 600 | 40px | clamp(44px, 4.4vw, 64px) | 0.95 | -0.01em |
+
+Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com ela. Na carta aberta (Projetos), cada papel vale pelo próprio tamanho, sem escala.
+
+## Cor, por função
+
+| Função | Valor | Onde pode aparecer |
+|---|---|---|
+| Fundo (a mesa) | #101d4a | Página inteira, inclusive a seção Projetos |
+| Texto | #ffffff | Todo texto sobre a mesa e sobre a carta |
+| Texto secundário | não há outro tom | A diferença vem de tamanho e peso |
+| Texto sobre o destaque | #101d4a | No botão e nas peças da janela (lead, balão) |
+| Destaque | cor forte da carta em foco; #ffd25f sem carta | No botão, no círculo e nas peças da janela da carta aberta |
+| Dentro da janela | fundo #101d4a; peças na cor forte da carta com texto #101d4a, ou brancas com texto #101d4a; demais textos brancos; as etapas do funil são faixas de altura inteira em branco a 8% (`--lane-bg`), 12px entre elas | Só na janela da carta aberta |
+| Luz da mesa sem carta | #24508f | Só no brilho atrás do círculo |
+| Erro e sucesso | não se aplica | O site não tem formulário |
+
+Cores das seis cartas:
+
+| Carta | Moldura | Forte | Luz |
+|---|---|---|---|
+| crm | #c35526 | #ffb054 | #e8652d |
+| bot | #0a847c | #4fe0c8 | #0b938a |
+| chess | #3558e0 | #a9c4ff | #3558e0 |
+| lps | #1f78ad | #ffe27a | #1f78ad |
+| ic | #7a3fe0 | #d9c6ff | #7a3fe0 |
+| llm | #1b8668 | #ff9b6b | #1d8f6f |
+
+A luz é o brilho da mesa atrás do círculo; mantém as cores do protótipo. Só a moldura foi escurecida.
+
+As molduras de crm, bot e llm são mais escuras que as do protótipo de propósito: o branco nelas dava 3,32, 3,78 e 4,03; agora dá 4,5 ou mais.
+
+Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a nos botões, de 7,83 a 12,66.
+
+## Grade e espaço
+
+- Largura máxima, colunas e intervalo: o topo ocupa a tela inteira (100svh, mínimo 620px). As outras seções têm no máximo 1200px. Margem lateral 20px no celular e 56px no desktop. Ponto de quebra 800px.
+- Escala de espaçamento (só estes valores): 8, 12, 20, 24, 32, 56, 96. Dentro da carta valem as medidas dela: padding 10, arte com 206px de altura.
+- Carta aberta (um projeto, na seção Projetos): largura até 1200px, altura mínima 600px no desktop, moldura de 12px em volta da janela, raio 12 (janela raio 5, como a arte). Duas colunas 5fr/7fr a partir de 800px, uma coluna abaixo (cabeçalho, janela, fatos, rodapé). Espaço interno do texto 32px no desktop, 20px no celular. Distância entre cartas 56px (desktop), 32px (celular). Janela de imagem no celular com 300px de altura. Pilha: a carta de índice i gruda em `top: calc(88px + i * 12px)`, só com 1100px de largura, 720px de altura e sem movimento reduzido; nesse modo todas têm 600px de altura (`--stack-h`) e, depois da última, a pilha fica presa por mais 96px de rolagem antes de sair.
+- Raio e borda: carta com raio 12; arte da carta com raio 5. Botão sem raio e sem borda.
+- Botão: existe em um lugar só, `.btn` em `src/styles/ui.css`. Título de seção também: `.heading`.
+- Sombra (onde existe; no resto, não há): na carta, `drop-shadow(0 10px 14px rgb(4 8 30 / 0.5))`; na carta aberta, só quando empilhada, `0 -8px 24px rgb(4 8 30 / 0.45)`, para separar da carta de baixo.
+- Onde a grade é quebrada de propósito: a mão de cartas em leque, cortada pela borda de baixo no desktop.
+
+## Movimento
+
+| O que se move | Duração | Curva |
+|---|---|---|
+| Cartas (mão, mesa, levantar) | mola, rigidez 170, amortecimento 21 | mola |
+| Entrada em leque | 90ms entre cartas | mola |
+| Texto da carta jogada | 450ms (atraso de 250ms) | cubic-bezier(0.2, 0.7, 0.2, 1) |
+| Giro do círculo | 1100ms | cubic-bezier(0.3, 0, 0.1, 1) |
+| Luz e cor da mesa | 600ms | linear |
+| Estouro de pontos | 950ms (atraso de 180ms) | cubic-bezier(0.1, 0.7, 0.2, 1) |
+| Inclinação da carta | 160ms | ease-out |
+| Folha holográfica | 250ms | linear |
+| Menu aparece | 200ms | ease |
+| Pilha de cartas abertas | presa à rolagem, sem duração | sticky |
+| Lead mudando de etapa | mola, rigidez 170, amortecimento 21 | mola |
+| Balões da conversa entrando | 450ms, 140ms entre eles | cubic-bezier(0.2, 0.7, 0.2, 1) |
+
+O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, e a conversa já aparece inteira.
+
+## Fica de fora
+
+| Em vez de | Use |
+|---|---|
+| três cards iguais com ícone em caixinha | a informação na forma que ela tem: tabela, lista, foto, sequência |
+| selo em pílula ou etiqueta acima do título | o título dizendo aquilo |
+| texto em gradiente | peso, tamanho ou a cor de destaque |
+| sombra em tudo, card dentro de card | espaço e alinhamento para separar |
+| faixa colorida só de um lado do card | hierarquia no texto |
+| numeração 01/02/03 sem ordem real | títulos que se sustentam sozinhos |
+| números enormes de "resultado" | fato verificável, ou nada |
+| frase que serve a qualquer pessoa | fato que só este portfólio pode dizer |
+| página de leitura longa | pouco texto; a carta e uma frase |
+| marca-texto amarelo | peso, tamanho ou a cor de destaque |
+| rosa com vinho | as cores da tabela acima |
+| latão #c9a35c | a cor forte da carta em foco |
+| texto cinza | branco, com a diferença vinda de tamanho e peso |
+
+## Decisões
+
+| Data | Decisão | Motivo |
+|---|---|---|
+| 13/12/2026 | Pouco texto e interação no centro | O recrutador decide em segundos |
+| 13/12/2026 | Textos brancos como o nome | Um só tom de texto; contraste 16,20 na mesa |
+| 13/12/2026 | Clicar na carta da mesa equivale ao botão | Quem toca na carta espera abrir o projeto |
+| 13/12/2026 | Arrasto aprovado; não mexer | O dono aprovou o comportamento |
+| 13/12/2026 | Molduras de crm, bot e llm escurecidas | Branco abaixo de 4,5 de contraste |
+| 13/12/2026 | Círculo com 30% de opacidade; no celular, mais fraco atrás da frase | O traço e as bolinhas derrubavam o contraste da frase para 3,72; agora o pior caso é 4,62 |
+| 13/12/2026 | Cada carta abre o próprio projeto | Aprovado pelo dono com o topo |
+| 13/12/2026 | Troca de idioma em um botão só, com o nome do outro idioma | Aprovado pelo dono com o topo |
+| 13/12/2026 | Projeto é carta aberta e empilha ao rolar | Aprovado pelo dono com a seção Projetos |
+| 13/12/2026 | Funil do CRM se mexe de verdade, com dados de exemplo | Aprovado pelo dono com a seção Projetos |
+| 13/12/2026 | Foto da landing page trocada pela do site que está no ar | Aprovado pelo dono com a seção Projetos |
+| 13/12/2026 | Botão para o código do Chess Admin | Aprovado pelo dono com a seção Projetos |

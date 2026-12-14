@@ -1,262 +1,243 @@
+/* A seção Projetos: cartas abertas. Todas as medidas vêm de styles/tokens.css (DESIGN.md). */
 .projects {
-  padding-block: var(--section-gap);
-  border-top: 1px solid var(--line);
+  padding-block: var(--sp-56);
+  background: var(--table);
+  color: var(--on-table);
+  font-family: var(--ff-grenze);
 }
-
-.projects__list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(4rem, 9vh, 7rem);
-  margin-top: clamp(3rem, 6vh, 5rem);
+.projects ::selection { background: var(--on-table); color: var(--table); }
+.projects__inner {
+  max-width: calc(var(--content-max) + 2 * var(--margin-x));
+  margin-inline: auto;
+  padding-inline: var(--margin-x);
 }
+.projects .heading { margin-bottom: var(--sp-32); }
 
-/* ---------- Case row ---------- */
-.case {
+/* lista em bloco, não em flex/grid: o marcador sem altura não pode somar um intervalo a mais entre as cartas */
+.projects__list { display: block; }
+.open-anchor {
+  display: flow-root;
+  height: 0;
+  margin-top: var(--open-gap); /* o intervalo entre cartas vem do marcador; ele fica rente ao topo da carta seguinte */
+  scroll-margin-top: var(--stack-top);
+}
+.open-anchor:first-child { margin-top: 0; }
+
+/* ---------- Carta aberta ---------- */
+.open-card {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--open-frame);
+  border-radius: var(--card-radius);
+  background: var(--frame);
 }
+.open-card :focus-visible { outline: 3px solid var(--on-table); outline-offset: 4px; border-radius: 0; }
 
-.case--flip {
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+.open-card__head { padding: var(--open-pad); }
+.open-card__name {
+  font-family: var(--ff-gothic);
+  font-size: var(--t-project-name-size);
+  font-weight: 600;
+  line-height: var(--t-project-name-line);
+  letter-spacing: var(--t-project-name-track);
 }
-
-.case--flip .case__info {
-  order: 2;
+.open-card__phrase {
+  margin-top: var(--sp-12);
+  font-size: var(--t-lead-size);
+  font-weight: 500;
+  line-height: var(--t-lead-line);
+  text-wrap: balance;
 }
-
-.case--flip .case__media {
-  order: 1;
-}
-
-.case__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  color: var(--text-3);
-  letter-spacing: 0.05em;
-}
-
-.case__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--ok);
-}
-
-.case__badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ok);
-}
-
-.case__name {
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  margin-top: 0.9rem;
-}
-
-.case__desc {
-  color: var(--text-2);
-  margin-top: 1rem;
-  max-width: 46ch;
-}
-
-.case__tags {
+.open-card__facts {
+  display: grid;
+  gap: var(--sp-12);
+  padding: var(--open-pad);
   list-style: none;
+  font-size: var(--t-text-size);
+  font-weight: 400;
+  line-height: var(--t-text-line);
+}
+.open-card__foot {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-20);
+  padding: var(--open-pad);
 }
-
-.case__tags li {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--brass-dim);
-  color: var(--brass);
-  letter-spacing: 0.03em;
-}
-
-.case__link {
-  display: inline-block;
-  margin-top: 1.5rem;
-  color: var(--brass);
-  text-decoration: none;
+.open-card__techs {
+  font-size: var(--t-caption-size);
   font-weight: 500;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  line-height: var(--t-caption-line);
 }
 
-.case__link:hover {
-  color: var(--brass-bright);
-  border-bottom-color: var(--brass-bright);
-}
-
-/* ---------- Vignette (janela) ---------- */
-.vignette {
-  background: var(--ink-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.55);
-  transition: transform 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
-}
-
-.case__media:hover .vignette {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-}
-
-.vignette__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid var(--line);
-  background: rgba(11, 16, 27, 0.5);
-}
-
-.vignette__dots {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.vignette__dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ink-3);
-}
-
-.vignette__title {
-  color: var(--text-3);
-  letter-spacing: 0.04em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vignette__body {
-  padding: 1.25rem;
-}
-
-/* ---------- CRM: kanban ---------- */
-.crm {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-}
-
-.crm__col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.crm__col-title {
-  color: var(--text-3);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.68rem;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.crm__card {
-  background: var(--ink-1);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 0.6rem 0.7rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.crm__card-name {
-  font-size: 0.82rem;
-  font-weight: 500;
-}
-
-.crm__card-tag {
-  font-size: 0.66rem;
-  color: var(--brass);
-}
-
-/* ---------- Bot: chat ---------- */
-.chat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  max-width: 30rem;
-}
-
-.chat__bubble {
+/* ---------- Janela: a prova do projeto ---------- */
+.window {
   position: relative;
-  padding: 0.7rem 0.9rem 1.3rem;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  max-width: 85%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size; /* o funil troca colunas por linhas conforme a largura da janela */
+  overflow: hidden;
+  border-radius: var(--card-art-radius);
+  background: var(--window-bg);
+  color: var(--on-table);
 }
-
-.chat__bubble--in {
-  background: var(--ink-1);
-  border: 1px solid var(--line);
-  align-self: flex-start;
-  border-bottom-left-radius: 3px;
+.window__note {
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.chat__bubble--bot {
-  background: var(--brass-dim);
-  border: 1px solid rgba(201, 163, 92, 0.25);
-  align-self: flex-end;
-  border-bottom-right-radius: 3px;
-}
-
-.chat__time {
+/* imagens: preenchem a janela */
+.window--shot { height: var(--window-h-phone); }
+.window--shot img {
   position: absolute;
-  right: 0.7rem;
-  bottom: 0.35rem;
-  font-size: 0.62rem;
-  color: var(--text-3);
-}
-
-.chat__handoff {
-  color: var(--text-3);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  align-self: center;
-  padding-top: 0.3rem;
-}
-
-/* ---------- LP: screenshot ---------- */
-.lp img {
+  inset: 0;
   width: 100%;
-  border-radius: 6px;
-  border: 1px solid var(--line);
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: left top;
+}
+/* celular: a captura sai ampliada (2560x1200 em 1300px) para os nomes dos jogadores terem letra legível */
+.window--chess img { inset: auto; left: -120px; top: -130px; width: 1300px; height: 609px; }
+
+/* ---------- CRM: funil ---------- */
+.window--crm {
+  gap: var(--sp-20);
+  padding: var(--open-pad);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.funnel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+/* janela estreita: cada etapa é uma linha, título em cima e leads embaixo (a ordem vem de --stage) */
+.funnel__title {
+  order: calc(var(--stage) * 10);
+  margin-top: var(--sp-20);
+  margin-bottom: var(--sp-8);
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
+}
+.funnel__title:first-child { margin-top: 0; }
+.lead {
+  position: relative;
+  order: calc(var(--stage) * 10 + 1);
+  width: min(100%, 260px);
+  padding-bottom: var(--sp-8);
+}
+.lead.is-dragging { z-index: 5; }
+.lead__btn {
+  display: block;
+  width: 100%;
+  min-height: var(--tap-min);
+  background: transparent; /* a cor mora em .lead__drag, que é quem se move no arrasto */
+  color: var(--on-accent);
+  text-align: left;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.lead--done .lead__drag { background: var(--on-table); }
+.lead__drag { display: block; min-height: var(--tap-min); padding: var(--sp-8) var(--sp-12); background: var(--accent); color: var(--on-accent); }
+.lead__name { display: block; font-size: var(--t-text-size); font-weight: 400; line-height: var(--t-text-line); }
+.lead__tag { display: block; font-size: var(--t-caption-size); font-weight: 500; line-height: var(--t-caption-line); }
+
+/* janela larga: três colunas, uma por etapa */
+@container (min-width: 520px) {
+  .funnel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    column-gap: var(--sp-12);
+    align-content: start;
+    align-items: start;
+    justify-content: stretch;
+    /* as etapas são faixas de altura inteira, que também mostram onde soltar */
+    background: linear-gradient(var(--lane-bg), var(--lane-bg)) space no-repeat;
+    background-size: calc((100% - 2 * var(--sp-12)) / 3) 100%;
+  }
+  .funnel__title { order: 0; grid-column: calc(var(--stage) + 1); grid-row: 1; margin: 0; padding: var(--sp-12) var(--sp-12) var(--sp-12); }
+  .lead { order: 0; grid-column: calc(var(--stage) + 1); width: auto; padding-inline: var(--sp-12); }
 }
 
-/* ---------- Responsivo ---------- */
-@media (max-width: 860px) {
-  .case,
-  .case--flip {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+/* ---------- Bot: conversa ---------- */
+.window--bot { gap: var(--sp-20); padding: var(--open-pad); }
+.chat { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--sp-12); }
+.chat__bubble {
+  max-width: 85%;
+  padding: var(--sp-12) var(--sp-12) var(--sp-8);
+  border-radius: var(--card-art-radius);
+  color: var(--on-accent);
+  font-size: var(--t-text-size);
+  font-weight: 400;
+  line-height: var(--t-text-line);
+}
+.chat__bubble--in { align-self: flex-start; background: var(--on-table); }
+.chat__bubble--bot { align-self: flex-end; background: var(--accent); }
+.chat__time {
+  display: block;
+  margin-top: var(--sp-8);
+  text-align: right;
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
+}
+.chat__handoff {
+  align-self: center;
+  max-width: 85%;
+  padding-top: var(--sp-8);
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--t-text-size);
+  font-weight: 400;
+  line-height: var(--t-text-line);
+}
+
+/* ---------- Desktop: duas colunas 5fr/7fr ---------- */
+@media (min-width: 800px) {
+  .projects { padding-block: var(--sp-96); }
+  .projects .heading { margin-bottom: var(--sp-56); }
+
+  .open-card {
+    min-height: var(--open-min-h);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
   }
-  .case--flip .case__info {
-    order: 1;
+  .open-card__head { grid-area: 1 / 1; padding-bottom: 0; }
+  .open-card__facts { grid-area: 2 / 1; padding-top: var(--sp-24); padding-bottom: 0; }
+  .open-card__foot { grid-area: 3 / 1; align-self: end; padding-top: var(--open-pad); }
+  .open-card > .window { grid-area: 1 / 2 / 4 / 3; }
+
+  .window--shot { height: auto; }
+  /* a janela toma o fundo do próprio print; a imagem sai 173% da janela, deslocada 150px do original, sem a faixa do rodapé (y >= 1100 de 1200) */
+  .window--chess { background: var(--window-chess-bg); }
+  .window--chess img {
+    inset: auto;
+    top: 0;
+    left: calc(173% * -150 / 2560);
+    width: 173%;
+    height: auto;
+    clip-path: inset(0 0 calc(100% * 100 / 1200) 0);
   }
-  .case--flip .case__media {
-    order: 2;
+}
+
+/* ---------- Pilha: cada carta gruda um pouco abaixo da anterior e a borda dela fica aparecendo ---------- */
+@media (min-width: 1100px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .open-card {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--i) * var(--stack-step));
+    height: var(--stack-h);
+    box-shadow: var(--stack-shadow);
   }
+  /* depois da última carta a pilha fica presa por mais um trecho de rolagem: a pilha completa aparece antes de sair */
+  .projects__list::after { content: ""; display: block; height: var(--sp-96); }
+  /* o marcador deixa a carta exatamente onde ela gruda, venha-se de cima ou de baixo */
+  .open-anchor { scroll-margin-top: calc(var(--stack-top) + var(--i) * var(--stack-step)); }
 }
