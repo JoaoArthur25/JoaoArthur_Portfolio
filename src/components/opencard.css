@@ -1,0 +1,126 @@
+/* A carta aberta, peça única de Projetos e Pesquisa, e a casca `.deck` das duas seções.
+   Todas as medidas vêm de styles/tokens.css (DESIGN.md). */
+.deck {
+  padding-block: var(--sp-56);
+  background: var(--table);
+  color: var(--on-table);
+  font-family: var(--ff-grenze);
+}
+/* seção de cartas depois de outra: sem espaço em cima, os de baixo da anterior já separam; a âncora para onde a carta gruda */
+.deck + .deck {
+  padding-top: 0;
+  scroll-margin-top: var(--stack-top);
+}
+.deck ::selection { background: var(--on-table); color: var(--table); }
+.deck__inner {
+  max-width: calc(var(--content-max) + 2 * var(--margin-x));
+  margin-inline: auto;
+  padding-inline: var(--margin-x);
+}
+.deck .heading { margin-bottom: var(--sp-32); }
+
+/* lista em bloco, não em flex/grid: o marcador sem altura não pode somar um intervalo a mais entre as cartas */
+.deck__list { display: block; }
+.open-anchor {
+  display: flow-root;
+  height: 0;
+  margin-top: var(--open-gap); /* o intervalo entre cartas vem do marcador; ele fica rente ao topo da carta seguinte */
+  scroll-margin-top: var(--stack-top);
+}
+.open-anchor:first-child { margin-top: 0; }
+
+/* ---------- Carta aberta ---------- */
+.open-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--open-frame);
+  border-radius: var(--card-radius);
+  background: var(--frame);
+}
+.open-card :focus-visible { outline: 3px solid var(--on-table); outline-offset: 4px; border-radius: 0; }
+
+.open-card__head { padding: var(--open-pad); }
+.open-card__name {
+  font-family: var(--ff-gothic);
+  font-size: var(--t-project-name-size);
+  font-weight: 600;
+  line-height: var(--t-project-name-line);
+  letter-spacing: var(--t-project-name-track);
+}
+.open-card__phrase {
+  margin-top: var(--sp-12);
+  font-size: var(--t-lead-size);
+  font-weight: 500;
+  line-height: var(--t-lead-line);
+  text-wrap: balance;
+}
+.open-card__facts {
+  display: grid;
+  gap: var(--sp-12);
+  padding: var(--open-pad);
+  list-style: none;
+  font-size: var(--t-text-size);
+  font-weight: 400;
+  line-height: var(--t-text-line);
+}
+.open-card__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-20);
+  padding: var(--open-pad);
+}
+.open-card__techs {
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
+}
+
+/* ---------- Janela: a prova do projeto (a base; cada janela tem a sua em projects.css e research.css) ---------- */
+.window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size; /* o funil troca colunas por linhas conforme a largura da janela */
+  overflow: hidden;
+  border-radius: var(--card-art-radius);
+  background: var(--window-bg);
+  color: var(--on-table);
+}
+.window__note {
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Desktop: duas colunas 5fr/7fr ---------- */
+@media (min-width: 800px) {
+  .deck { padding-block: var(--sp-96); }
+  .deck .heading { margin-bottom: var(--sp-56); }
+
+  .open-card {
+    min-height: var(--open-min-h);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+  }
+  .open-card__head { grid-area: 1 / 1; padding-bottom: 0; }
+  .open-card__facts { grid-area: 2 / 1; padding-top: var(--sp-24); padding-bottom: 0; }
+  .open-card__foot { grid-area: 3 / 1; align-self: end; padding-top: var(--open-pad); }
+  .open-card > .window { grid-area: 1 / 2 / 4 / 3; }
+}
+
+/* ---------- Pilha: cada carta gruda um pouco abaixo da anterior e a borda dela fica aparecendo ---------- */
+@media (min-width: 1100px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .open-card {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--i) * var(--stack-step));
+    height: var(--stack-h);
+    box-shadow: var(--stack-shadow);
+  }
+  /* depois da última carta a pilha fica presa por mais um trecho de rolagem: a pilha completa aparece antes de sair */
+  .deck__list::after { content: ""; display: block; height: var(--sp-96); }
+  /* o marcador deixa a carta exatamente onde ela gruda, venha-se de cima ou de baixo */
+  .open-anchor { scroll-margin-top: calc(var(--stack-top) + var(--i) * var(--stack-step)); }
+}

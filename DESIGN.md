@@ -43,6 +43,8 @@ Na carta, o tamanho vale para a carta cheia (230x322); o texto escala junto com 
 | Texto sobre o destaque | #101d4a | No botão e nas peças da janela (lead, balão) |
 | Destaque | cor forte da carta em foco; #ffd25f sem carta | No botão, no círculo e nas peças da janela da carta aberta |
 | Dentro da janela | fundo #101d4a; peças na cor forte da carta com texto #101d4a, ou brancas com texto #101d4a; demais textos brancos; as etapas do funil são faixas de altura inteira em branco a 8% (`--lane-bg`), 12px entre elas | Só na janela da carta aberta |
+| Peça apagada na janela (pergunta não escolhida, nó do grafo, núcleo fora do ar) | branco a 8% (`--lane-bg`) com texto branco; acesa: cor forte com texto #101d4a | Janelas da Pesquisa |
+| Linha na janela (ligação do grafo, anel do núcleo) | branco a 30% (`--line-idle`); acesa: cor forte | Janelas da Pesquisa |
 | Luz da mesa sem carta | #24508f | Só no brilho atrás do círculo |
 | Erro e sucesso | não se aplica | O site não tem formulário |
 
@@ -68,6 +70,9 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 - Largura máxima, colunas e intervalo: o topo ocupa a tela inteira (100svh, mínimo 620px). As outras seções têm no máximo 1200px. Margem lateral 20px no celular e 56px no desktop. Ponto de quebra 800px.
 - Escala de espaçamento (só estes valores): 8, 12, 20, 24, 32, 56, 96. Dentro da carta valem as medidas dela: padding 10, arte com 206px de altura.
 - Carta aberta (um projeto, na seção Projetos): largura até 1200px, altura mínima 600px no desktop, moldura de 12px em volta da janela, raio 12 (janela raio 5, como a arte). Duas colunas 5fr/7fr a partir de 800px, uma coluna abaixo (cabeçalho, janela, fatos, rodapé). Espaço interno do texto 32px no desktop, 20px no celular. Distância entre cartas 56px (desktop), 32px (celular). Janela de imagem no celular com 300px de altura. Pilha: a carta de índice i gruda em `top: calc(88px + i * 12px)`, só com 1100px de largura, 720px de altura e sem movimento reduzido; nesse modo todas têm 600px de altura (`--stack-h`) e, depois da última, a pilha fica presa por mais 96px de rolagem antes de sair.
+- Seção de cartas depois de outra: sem espaço em cima; os 96px (56px no celular) de baixo da anterior já separam as duas. A âncora dela para em 88px.
+- Janela do grafo (Pesquisa): de cima para baixo, perguntas (mínimo 44px, 8px entre elas), grafo, resposta com a fonte, nota; 12px entre os blocos. Grafo com altura mínima de 240px no celular, onde avança 8px de cada lado sobre o espaço interno, e 220px no desktop, onde cresce até encher a janela. Nenhum nó a menos de 4px de outro. Nó: espaço interno 8px 12px, raio total. Linha de 2px; acesa, 3px. Trocar de pergunta não muda a altura da janela.
+- Janela dos núcleos (Serviço de IA): duas colunas em qualquer largura, 32px entre elas. Núcleo redondo de até 220px, com anel de 2px a 12px dele (8px no celular); o nome usa o papel Frase de destaque e o estado, Legenda. A peça "Pergunta" (44px) fica em cima do núcleo que responde, a 24px dele, sem tocar o anel.
 - Raio e borda: carta com raio 12; arte da carta com raio 5. Botão sem raio e sem borda.
 - Botão: existe em um lugar só, `.btn` em `src/styles/ui.css`. Título de seção também: `.heading`.
 - Sombra (onde existe; no resto, não há): na carta, `drop-shadow(0 10px 14px rgb(4 8 30 / 0.5))`; na carta aberta, só quando empilhada, `0 -8px 24px rgb(4 8 30 / 0.45)`, para separar da carta de baixo.
@@ -89,8 +94,12 @@ Contraste de texto conferido: mínimo 4.5:1. Branco na mesa 16,20. Texto #101d4a
 | Pilha de cartas abertas | presa à rolagem, sem duração | sticky |
 | Lead mudando de etapa | mola, rigidez 170, amortecimento 21 | mola |
 | Balões da conversa entrando | 450ms, 140ms entre eles | cubic-bezier(0.2, 0.7, 0.2, 1) |
+| Caminho aceso no grafo | 450ms, 140ms entre trechos | cubic-bezier(0.2, 0.7, 0.2, 1) |
+| Resposta do grafo aparecendo | 450ms | cubic-bezier(0.2, 0.7, 0.2, 1) |
+| Peça "Pergunta" trocando de núcleo | mola, rigidez 170, amortecimento 21 | mola |
+| Cor de nó, pergunta e núcleo | 250ms | linear |
 
-O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, e a conversa já aparece inteira.
+O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica parado: as cartas já nascem postas, a primeira já jogada, sem inclinação e sem estouro; as cartas abertas ficam em fluxo normal, sem pilha, a conversa já aparece inteira e, na Pesquisa, caminho, resposta e peça trocam sem animação.
 
 ## Fica de fora
 
@@ -126,3 +135,6 @@ O que não está na tabela fica parado. Com `prefers-reduced-motion`, tudo fica 
 | 13/12/2026 | Funil do CRM se mexe de verdade, com dados de exemplo | Aprovado pelo dono com a seção Projetos |
 | 13/12/2026 | Foto da landing page trocada pela do site que está no ar | Aprovado pelo dono com a seção Projetos |
 | 13/12/2026 | Botão para o código do Chess Admin | Aprovado pelo dono com a seção Projetos |
+| 14/12/2026 | Grafo da Pesquisa usa os projetos do próprio site, com a fonte em link e uma pergunta sem resposta | Aprovado pelo dono com a seção Pesquisa |
+| 14/12/2026 | Serviço de IA são dois núcleos: derrubar um passa a pergunta ao outro | Aprovado pelo dono com a seção Pesquisa |
+| 14/12/2026 | Pesquisa usa a mesma carta aberta e a mesma pilha de Projetos | Aprovado pelo dono com a seção Pesquisa |

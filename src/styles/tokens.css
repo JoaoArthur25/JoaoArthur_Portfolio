@@ -6,7 +6,8 @@
   --on-accent: #101d4a;
   --window-bg: #101d4a; /* dentro da janela da carta aberta */
   --window-chess-bg: #f1f5f9; /* fundo do próprio print do Chess Admin, abaixo da tabela */
-  --lane-bg: rgb(255 255 255 / 0.08); /* faixa de cada etapa do funil */
+  --lane-bg: rgb(255 255 255 / 0.08); /* faixa de cada etapa do funil e peça apagada da Pesquisa */
+  --line-idle: rgb(255 255 255 / 0.3); /* ligação do grafo e anel do núcleo, apagados */
   --accent-default: #ffd25f;
   --table-glow-idle: #24508f; /* luz atrás do círculo, sem carta jogada */
 
@@ -93,7 +94,14 @@
   --stack-h: 600px;
   --stack-shadow: 0 -8px 24px rgb(4 8 30 / 0.45);
 
-  /* Movimento (a mola, 170/21, fica em Hero.tsx e Projects.tsx) */
+  /* Janelas da Pesquisa: grafo e núcleos */
+  --graph-min-h: 240px;
+  --graph-line: 2px;
+  --graph-line-lit: 3px;
+  --core-max: 220px;
+  --core-ring-gap: 8px;
+
+  /* Movimento (a mola, 170/21, fica em Hero.tsx, Projects.tsx e Research.tsx) */
   --dur-deal-step: 90ms;
   --dur-text: 450ms;
   --dur-circle: 1100ms;
@@ -104,6 +112,9 @@
   --dur-menu: 200ms;
   --dur-bubble: 450ms;
   --bubble-step: 140ms;
+  --dur-path: 450ms;
+  --path-step: 140ms;
+  --dur-state: 250ms;
   --ease-text: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-circle: cubic-bezier(0.3, 0, 0.1, 1);
   --ease-burst: cubic-bezier(0.1, 0.7, 0.2, 1);
@@ -122,5 +133,7 @@
     --margin-x: 56px;
     --open-pad: 32px;
     --open-gap: 56px;
+    --graph-min-h: 220px;
+    --core-ring-gap: 12px;
   }
 }

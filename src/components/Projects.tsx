@@ -1,12 +1,12 @@
-/* A seção Projetos: cada projeto é uma CARTA ABERTA, a mesma carta jogada no topo, grande e deitada,
-   com a prova do projeto no lugar da ilustração. No computador as cartas se empilham ao rolar.
-   Medidas e cores: DESIGN.md e styles/tokens.css. */
-import { Fragment, useRef, useState, useSyncExternalStore } from "react";
+/* A seção Projetos: cada projeto é uma CARTA ABERTA (OpenCard) com a prova do projeto no lugar da ilustração.
+   No computador as cartas se empilham ao rolar. Medidas e cores: DESIGN.md e styles/tokens.css. */
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import chessShot from "../assets/chessadmin.png";
 import lpsShot from "../assets/silvana-site.jpg";
+import OpenCard from "./OpenCard";
 import "./projects.css";
 
 type Key = "crm" | "chess" | "bot" | "lps";
@@ -185,46 +185,25 @@ export default function Projects() {
   };
 
   return (
-    <section className="projects" id="projetos">
-      <div className="projects__inner">
+    <section className="deck" id="projetos">
+      <div className="deck__inner">
         <h2 className="heading">{t("projects.title")}</h2>
-        <div className="projects__list">
-          {CASES.map((c, i) => {
-            const index = { "--i": i } as CSSProperties;
-            const style = {
-              "--i": i,
-              "--frame": `var(--card-${c.key}-frame)`,
-              "--accent": `var(--card-${c.key}-glow)`,
-            } as CSSProperties;
-            return (
-              <Fragment key={c.key}>
-                {/* o id fica num marcador sem altura, no fluxo normal: a carta pode estar grudada e mentir sobre a posição */}
-                <span className="open-anchor" id={`projeto-${c.key}`} style={index} aria-hidden="true" />
-                <article className="open-card" aria-labelledby={`projeto-nome-${c.key}`} style={style}>
-                  <header className="open-card__head">
-                    <h3 className="open-card__name" id={`projeto-nome-${c.key}`}>
-                      {t(`projects.${c.key}.name`)}
-                    </h3>
-                    <p className="open-card__phrase">{t(`projects.${c.key}.phrase`)}</p>
-                  </header>
-                  {windows[c.key]}
-                  <ul className="open-card__facts">
-                    {[1, 2, 3].map((n) => (
-                      <li key={n}>{t(`projects.${c.key}.f${n}`)}</li>
-                    ))}
-                  </ul>
-                  <footer className="open-card__foot">
-                    {c.link && (
-                      <a className="btn" href={c.link} target="_blank" rel="noreferrer">
-                        {t(`projects.${c.key}.action`)}
-                      </a>
-                    )}
-                    <p className="open-card__techs">{c.techs.join(", ")}</p>
-                  </footer>
-                </article>
-              </Fragment>
-            );
-          })}
+        <div className="deck__list">
+          {CASES.map((c, i) => (
+            <OpenCard
+              key={c.key}
+              id={`projeto-${c.key}`}
+              card={c.key}
+              index={i}
+              name={t(`projects.${c.key}.name`)}
+              phrase={t(`projects.${c.key}.phrase`)}
+              facts={[1, 2, 3].map((n) => t(`projects.${c.key}.f${n}`))}
+              techs={c.techs}
+              action={c.link ? { href: c.link, label: t(`projects.${c.key}.action`) } : undefined}
+            >
+              {windows[c.key]}
+            </OpenCard>
+          ))}
         </div>
       </div>
     </section>
