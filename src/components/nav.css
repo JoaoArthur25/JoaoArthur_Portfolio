@@ -3,75 +3,68 @@
   inset-inline: 0;
   top: 0;
   z-index: 50;
-  transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
-  border-bottom: 1px solid transparent;
+  background: var(--table);
+  color: var(--on-table);
+  font-family: var(--ff-grenze);
+  /* escondido: fora da tela e fora da ordem de foco */
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: transform var(--dur-menu) ease, visibility 0s var(--dur-menu);
 }
 
-.nav--scrolled {
-  background: rgba(11, 16, 27, 0.82);
-  backdrop-filter: blur(12px);
-  border-bottom-color: var(--line);
+.nav--shown {
+  visibility: visible;
+  transform: none;
+  transition: transform var(--dur-menu) ease, visibility 0s;
 }
 
+.nav :focus-visible {
+  outline-color: var(--on-table);
+}
+
+/* mesma conta de .projects__inner: a marca do menu e a borda das cartas ficam no mesmo x */
 .nav__inner {
+  max-width: calc(var(--content-max) + 2 * var(--margin-x));
+  margin-inline: auto;
+  padding-inline: var(--margin-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  height: 4.25rem;
+  gap: var(--sp-24);
+  height: 68px;
 }
 
 .nav__brand {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
+  font-family: var(--ff-gothic);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: var(--t-title-track);
   text-decoration: none;
-}
-
-.nav__brand-dot {
-  color: var(--brass);
 }
 
 .nav__links {
   display: flex;
-  gap: 2rem;
+  gap: var(--sp-32);
 }
 
 .nav__links a {
-  text-decoration: none;
-  color: var(--text-2);
-  font-size: var(--step--1);
-  letter-spacing: 0.02em;
-  transition: color 0.25s var(--ease-out);
-}
-
-.nav__links a:hover {
-  color: var(--text-1);
-}
-
-.nav__lang {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: var(--text-3);
+  min-height: var(--tap-min);
+  font-size: var(--t-link-size);
+  font-weight: 500;
+  line-height: var(--t-link-line);
+  text-decoration: none;
 }
 
-.nav__lang button {
-  color: var(--text-3);
-  padding: 0.2rem 0.1rem;
-  transition: color 0.25s var(--ease-out);
+.nav__brand:hover,
+.nav__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
-.nav__lang button:hover {
-  color: var(--text-1);
-}
-
-.nav__lang button.is-active {
-  color: var(--brass);
-}
-
-@media (max-width: 720px) {
+@media (max-width: 799px) {
   .nav__links {
     display: none;
   }

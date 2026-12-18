@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { useTranslation } from "react-i18next";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
@@ -10,6 +11,7 @@ import About from "./components/About";
 import Footer from "./components/Footer";
 
 export default function App() {
+  const { t } = useTranslation();
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -31,8 +33,9 @@ export default function App() {
 
   return (
     <>
+      <a className="skip" href="#conteudo">{t("nav.skip")}</a>
       <Nav />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <Projects />
         <Research />

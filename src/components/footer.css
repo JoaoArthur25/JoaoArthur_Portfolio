@@ -1,78 +1,186 @@
-.footer {
-  border-top: 1px solid var(--line);
-  background: var(--ink-0);
-  padding-top: var(--section-gap);
-}
+/* O Rodapé: um cartão-postal (Footer.tsx). A casca é `.deck` (opencard.css). Medidas e cores: DESIGN.md e styles/tokens.css
+   (--post-*, --stamp-*). A cor do postal vem de --frame (moldura do assunto) e a do botão, de --accent (cor forte). */
 
-.footer__cta {
-  max-width: 44rem;
-}
-
-.footer__title {
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  font-weight: 650;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  margin-top: 0.75rem;
-}
-
-.footer__lead {
-  color: var(--text-2);
-  margin-top: 1.25rem;
-  max-width: 46ch;
-}
-
-.footer__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2.25rem;
-}
-
-.footer__btn {
+/* ---------- Casca: sem espaço em cima (a seção Sobre já separa); âncora em 88px ---------- */
+.deck.contact { padding-top: 0; scroll-margin-top: var(--stack-top); }
+.contact :focus-visible { outline: 3px solid var(--on-table); outline-offset: 4px; }
+.contact-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.contact-sign { margin-top: var(--sp-56); font-size: var(--t-caption-size); font-weight: 500; line-height: var(--t-caption-line); color: var(--on-table); }
+.contact-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
+  min-height: var(--tap-min);
+  font-size: var(--t-link-size);
   font-weight: 500;
-  text-decoration: none;
-  transition:
-    background 0.3s var(--ease-out),
-    color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    transform 0.3s var(--ease-out);
+  line-height: var(--t-link-line);
+  color: var(--on-table);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.contact-link:hover { text-decoration-thickness: 4px; }
+
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-32); }
+
+/* ---------- O selo: papel branco, borda picotada, 3:4 ---------- */
+.contact-slot { position: relative; flex: none; width: var(--slot-w); aspect-ratio: 3 / 4; }
+.contact-slot--small { --slot-w: var(--post-seal-small); }
+.contact-slot--big { --slot-w: var(--post-seal-big); }
+.contact-slot.is-empty { border: var(--post-line) dashed var(--line-idle); }
+.contact-seal {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: var(--post-paper);
+  background: var(--on-table);
+  mask:
+    radial-gradient(circle var(--post-perf) at calc(var(--post-perf-step) / 2) 0, #0000 98%, #000) top / var(--post-perf-step) 100% repeat-x,
+    radial-gradient(circle var(--post-perf) at calc(var(--post-perf-step) / 2) 100%, #0000 98%, #000) bottom / var(--post-perf-step) 100% repeat-x,
+    radial-gradient(circle var(--post-perf) at 0 calc(var(--post-perf-step) / 2), #0000 98%, #000) left / 100% var(--post-perf-step) repeat-y,
+    radial-gradient(circle var(--post-perf) at 100% calc(var(--post-perf-step) / 2), #0000 98%, #000) right / 100% var(--post-perf-step) repeat-y;
+  mask-composite: intersect;
+}
+.contact-seal > svg { display: block; width: 100%; height: 100%; }
+
+/* a arte do selo da vaga: J e naipe na proporção do índice da carta de Sobre (naipe 7/12 do J, 1% entre os dois) */
+.contact-crm {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1cqw;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  background: var(--card-crm-frame);
+  color: var(--on-table);
+}
+.contact-crm::before { content: ""; position: absolute; inset: 6.7%; border: 1px solid rgb(255 255 255 / 0.6); }
+.contact-crm__j { font-family: var(--ff-gothic); font-size: 76cqw; font-weight: 600; line-height: 1; }
+.contact-crm__suit { width: 44.33cqw; height: 44.33cqw; } /* 7/12 de 76cqw */
+
+/* carimbo: no celular fica dentro do selo, para não cobrir o endereço */
+.contact-stamp {
+  position: absolute;
+  z-index: 2;
+  left: 30%;
+  top: 72%;
+  width: var(--stamp-size);
+  height: var(--stamp-size);
+  translate: -50% -50%;
+  color: var(--on-table);
+  pointer-events: none;
 }
 
-.footer__btn--solid {
-  background: var(--brass);
-  color: var(--ink-0);
-}
-
-.footer__btn--solid:hover {
-  background: var(--brass-bright);
-  transform: translateY(-2px);
-}
-
-.footer__btn--ghost {
-  border: 1px solid var(--line-strong);
-  color: var(--text-1);
-}
-
-.footer__btn--ghost:hover {
-  border-color: var(--brass);
-  color: var(--brass-bright);
-}
-
-.footer__bottom {
+/* ---------- Cartela: três botões em linha, rótulo embaixo do selo ---------- */
+.contact-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-12); }
+.contact-sheet__btn {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem;
-  color: var(--text-3);
-  border-top: 1px solid var(--line);
-  margin-top: var(--section-gap);
-  padding-block: 1.75rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-12);
+  min-height: var(--tap-min);
+  text-align: center;
+  font-size: var(--t-caption-size);
+  font-weight: 500;
+  line-height: var(--t-caption-line);
+}
+.contact-sheet__label { min-width: 0; text-underline-offset: 4px; }
+@media (hover: hover) { .contact-sheet__btn:hover .contact-sheet__label { text-decoration: underline; text-decoration-thickness: 2px; } }
+
+/* ---------- Postal em pé: endereço à esquerda e selo à direita em cima, linha, mensagem, botão, link ---------- */
+.contact-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--sp-12);
+  padding: var(--sp-20);
+  border-radius: var(--card-radius);
+  background: var(--frame);
+  filter: var(--card-shadow);
+  transition: background-color var(--dur-state) linear;
+}
+.contact-post__side, .contact-addr { display: contents; }
+.contact-slot--big { grid-column: 2; grid-row: 1 / span 3; }
+.contact-addr { font-style: normal; }
+.contact-addr__line {
+  grid-column: 1;
+  min-width: 0;
+  padding-block: var(--sp-8);
+  border-bottom: var(--post-line) solid var(--line-idle);
+  font-size: var(--t-text-size);
+  font-weight: 400;
+  line-height: var(--t-text-line);
+  overflow-wrap: anywhere;
+}
+.contact-addr__line:nth-child(1) { grid-row: 1; }
+.contact-addr__line:nth-child(2) { grid-row: 2; }
+.contact-addr__line:nth-child(3) { grid-row: 3; }
+.contact-addr__line:nth-child(4) { grid-column: 1 / -1; grid-row: 4; border-bottom: 0; }
+.contact-post__msg {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  margin-top: var(--sp-32);
+  padding-top: var(--sp-32);
+  border-top: var(--post-line) solid var(--line-idle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-32);
+}
+/* as três mensagens na mesma célula: trocar de assunto não muda a altura */
+.contact-msgbox { display: grid; }
+.contact-msg {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  font-family: var(--ff-gothic);
+  font-size: var(--t-project-name-size);
+  font-weight: 600;
+  line-height: var(--t-project-name-line);
+  letter-spacing: var(--t-project-name-track);
+  color: var(--on-table);
+}
+.contact-msg.is-on { visibility: visible; }
+.contact-under { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.contact-hid { visibility: hidden; } /* a letra ainda não escrita ocupa o lugar */
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-12) var(--sp-24); }
+.contact-actions .btn { flex: 1 1 100%; justify-content: center; }
+
+@media (min-width: 800px) {
+  .contact-stamp { left: 0; top: 32%; }
+  .contact-sheet__btn { flex-direction: row; text-align: left; }
+  .contact-sheet__label { font-size: var(--t-lead-size); line-height: var(--t-lead-line); }
+  .contact-post { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 0; padding: var(--sp-32); }
+  .contact-post__msg {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding: 0 var(--sp-32) 0 0;
+    border: 0;
+    justify-content: space-between;
+  }
+  .contact-post__side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-32);
+    grid-column: 2;
+    grid-row: 1;
+    padding-left: var(--sp-32);
+    border-left: var(--post-line) solid var(--line-idle);
+  }
+  .contact-slot--big { grid-column: auto; grid-row: auto; align-self: flex-end; }
+  .contact-addr { display: grid; }
+  .contact-addr__line, .contact-addr__line:nth-child(n) { grid-column: auto; grid-row: auto; border-bottom: var(--post-line) solid var(--line-idle); }
+  .contact-actions .btn { flex: none; }
+}
+/* cartela em coluna ao lado do postal só a partir de 1280px: o postal ainda tem 7fr/5fr que caiba o e-mail inteiro */
+@media (min-width: 1280px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr) var(--post-sheet-w); column-gap: var(--sp-56); align-items: stretch; }
+  .contact-sheet { grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--sp-24); }
+  .contact-post { grid-column: 1; grid-row: 1; }
+  .contact-sheet__btn { gap: var(--sp-20); }
+}
+
+/* movimento reduzido: a cor do postal troca na hora (o resto é feito pelo código) */
+@media (prefers-reduced-motion: reduce) {
+  .contact-post { transition: none; }
 }

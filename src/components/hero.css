@@ -1,167 +1,102 @@
-.hero {
+/* O topo. Todas as medidas vêm de styles/tokens.css. */
+.table {
   position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: radial-gradient(
-    ellipse 120% 80% at 30% 20%,
-    var(--ink-0) 0%,
-    var(--ink-1) 70%
-  );
+  height: 100svh;
+  min-height: var(--top-min-height);
   overflow: hidden;
+  color: var(--on-table);
+  font-family: var(--ff-grenze);
+  background: var(--table);
+  isolation: isolate;
+  /* arrastar carta não pode selecionar os textos do fundo */
+  user-select: none;
+  -webkit-user-select: none;
 }
-
-.hero__board {
+.table ::selection { background: var(--on-table); color: var(--table); }
+.table__glow {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.hero__content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding-top: 6rem;
+  width: 1500px;
+  height: 1500px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow-bg), transparent);
+  opacity: 0.75;
+  transition: background var(--dur-glow);
   pointer-events: none;
 }
-
-.hero__content a {
-  pointer-events: auto;
+.table__ring {
+  position: absolute;
+  width: 440px;
+  translate: -50% -50%;
+  pointer-events: none;
+  /* no celular a frase fica sobre o pé do círculo: ali o traço enfraquece, pelo contraste do texto */
+  mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.4) 76%);
+}
+.table__circle {
+  display: block;
+  width: 100%;
+  color: var(--accent);
+  opacity: 0.3;
+  transition: rotate var(--dur-circle) var(--ease-circle), color var(--dur-glow);
 }
 
-.hero__title {
-  font-family: var(--font-display);
-  font-size: var(--step-4);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  white-space: pre-line;
-  max-width: 24ch;
-  margin-top: 1.5rem;
+.table__title { position: absolute; z-index: 2; left: var(--margin-x); top: var(--sp-20); pointer-events: none; }
+.table h1 {
+  font-family: var(--ff-gothic);
+  font-size: var(--t-title-size);
+  font-weight: 600;
+  line-height: var(--t-title-line);
+  letter-spacing: var(--t-title-track);
 }
-
-.hero__lead {
-  max-width: 52ch;
-  margin-top: 1.75rem;
-  color: var(--text-2);
-  font-size: var(--step-1);
-  line-height: 1.55;
+.table__title p {
+  margin-top: var(--sp-8);
+  font-size: var(--t-subtitle-size);
+  font-weight: 400;
+  line-height: var(--t-subtitle-line);
+  text-wrap: balance;
 }
-
-.hero__research {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-top: 1.1rem;
-  color: var(--text-2);
-  font-size: var(--step-0);
-}
-
-.hero__research-mark {
-  flex: none;
-  width: 1.25rem;
-  height: 1px;
-  background: var(--brass);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2.75rem;
-}
-
-.hero__cta {
+.table__links { position: absolute; z-index: 2; left: var(--margin-x); top: 88px; display: flex; align-items: center; gap: var(--sp-20); white-space: nowrap; }
+.table__links a {
   display: inline-flex;
   align-items: center;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
-  font-size: var(--step-0);
+  min-height: var(--tap-min);
+  font-size: var(--t-link-size);
   font-weight: 500;
-  text-decoration: none;
-  transition:
-    background 0.3s var(--ease-out),
-    color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    transform 0.3s var(--ease-out);
+  line-height: var(--t-link-line);
+  text-underline-offset: 6px;
 }
 
-.hero__cta--solid {
-  background: var(--brass);
-  color: var(--ink-0);
+.table__info { position: absolute; z-index: 2; left: var(--margin-x); right: var(--margin-x); top: 55%; text-align: center; }
+/* o nome já está na carta; aqui fica só para leitor de tela */
+.table__read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.table__info p { font-size: var(--t-lead-size); font-weight: 500; line-height: var(--t-lead-line); text-wrap: balance; }
+/* o botão em si vive em styles/ui.css; aqui só o lugar dele */
+.table__info .btn { margin-top: var(--sp-12); background: var(--on-table); }
+.table__info .btn:hover { background: var(--accent); }
+
+.table :focus-visible { outline: 3px solid var(--on-table); outline-offset: 4px; border-radius: var(--card-radius); }
+
+.table__burst { position: absolute; z-index: 1; pointer-events: none; }
+.table__burst i {
+  position: absolute;
+  width: var(--t);
+  height: var(--t);
+  background: var(--accent);
+  rotate: 45deg;
+  opacity: 0;
+  animation: table-burst var(--dur-burst) 180ms var(--ease-burst);
+}
+@keyframes table-burst {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(90px) scale(1.6); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--d) + 120px)) scale(0.2); }
 }
 
-.hero__cta--solid:hover {
-  background: var(--brass-bright);
-  transform: translateY(-2px);
-}
-
-.hero__cta--ghost {
-  border: 1px solid var(--line-strong);
-  color: var(--text-1);
-}
-
-.hero__cta--ghost:hover {
-  border-color: var(--brass);
-  color: var(--brass-bright);
-}
-
-.hero__status {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  width: 100%;
-  padding-block: 2.5rem;
-  color: var(--text-3);
-  letter-spacing: 0.06em;
-}
-
-.hero__status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 0 rgba(111, 191, 143, 0.5);
-  animation: status-pulse 2.4s infinite;
-}
-
-@keyframes status-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(111, 191, 143, 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 9px rgba(111, 191, 143, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(111, 191, 143, 0);
-  }
-}
-
-@media (max-width: 720px) {
-  .hero__title {
-    max-width: none;
-  }
-  .hero__status {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    row-gap: 0.2rem;
-  }
-  .hero__status-dot {
-    margin-top: 0.45em;
-  }
-  .hero__status > span:nth-child(2) {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .hero__status-sep {
-    display: none;
-  }
-  .hero__status-loc {
-    flex-basis: 100%;
-    padding-left: calc(8px + 0.6rem);
-  }
+@media (min-width: 800px) {
+  .table__title { top: var(--sp-32); }
+  .table__title p { margin-top: var(--sp-20); max-width: 12em; }
+  .table__links { left: auto; right: var(--margin-x); top: var(--sp-32); gap: var(--sp-32); }
+  .table__ring { width: min(880px, 98svh); mask-image: none; }
+  .table__info { left: calc(50% + 224px); right: auto; top: 24%; width: min(330px, 50% - 264px); text-align: left; }
+  .table__info .btn { margin-top: var(--sp-24); }
 }
