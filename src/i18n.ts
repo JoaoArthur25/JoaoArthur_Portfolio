@@ -151,7 +151,7 @@ const resources = {
           title: "O que procuro",
           l1: "Estágio em desenvolvimento de software ou engenharia de IA.",
           l2: "A partir de janeiro de 2027.",
-          l3: "Cidadania brasileira e portuguesa: trabalho na União Europeia sem visto.",
+          l3: "Cidadania brasileira e portuguesa.",
         },
         who: {
           title: "Quem sou",
