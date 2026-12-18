@@ -85,7 +85,8 @@
   font-weight: 500;
   line-height: var(--t-caption-line);
 }
-.contact-sheet__label { min-width: 0; }
+.contact-sheet__label { min-width: 0; text-underline-offset: 4px; }
+@media (hover: hover) { .contact-sheet__btn:hover .contact-sheet__label { text-decoration: underline; text-decoration-thickness: 2px; } }
 
 /* ---------- Postal em pé: endereço à esquerda e selo à direita em cima, linha, mensagem, botão, link ---------- */
 .contact-post {

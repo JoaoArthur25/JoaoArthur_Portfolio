@@ -56,8 +56,8 @@
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
-.lead--done .lead__drag { background: var(--on-table); }
-.lead__drag { display: block; min-height: var(--tap-min); padding: var(--sp-8) var(--sp-12); background: var(--accent); color: var(--on-accent); }
+.lead__drag { display: block; min-height: var(--tap-min); padding: var(--sp-8) var(--sp-12); background: var(--on-table); color: var(--on-accent); transition: background-color var(--dur-state); }
+@media (hover: hover) { .lead__btn:hover .lead__drag { background: var(--accent); } }
 .lead__name { display: block; font-size: var(--t-text-size); font-weight: 400; line-height: var(--t-text-line); }
 .lead__tag { display: block; font-size: var(--t-caption-size); font-weight: 500; line-height: var(--t-caption-line); }
 

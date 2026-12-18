@@ -71,7 +71,8 @@
 .table__read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .table__info p { font-size: var(--t-lead-size); font-weight: 500; line-height: var(--t-lead-line); text-wrap: balance; }
 /* o botão em si vive em styles/ui.css; aqui só o lugar dele */
-.table__info .btn { margin-top: var(--sp-12); }
+.table__info .btn { margin-top: var(--sp-12); background: var(--on-table); }
+.table__info .btn:hover { background: var(--accent); }
 
 .table :focus-visible { outline: 3px solid var(--on-table); outline-offset: 4px; border-radius: var(--card-radius); }
 

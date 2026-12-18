@@ -2,6 +2,7 @@
    Todas as medidas vêm de styles/tokens.css (DESIGN.md). */
 .deck {
   padding-block: var(--sp-56);
+  scroll-margin-top: calc(var(--stack-top) - var(--sp-56)); /* a âncora deixa o título onde as seguintes deixam */
   background: var(--table);
   color: var(--on-table);
   font-family: var(--ff-grenze);
@@ -97,7 +98,7 @@
 
 /* ---------- Desktop: duas colunas 5fr/7fr ---------- */
 @media (min-width: 800px) {
-  .deck { padding-block: var(--sp-96); }
+  .deck { padding-block: var(--sp-96); scroll-margin-top: calc(var(--stack-top) - var(--sp-96)); }
   .deck .heading { margin-bottom: var(--sp-56); }
 
   .open-card {

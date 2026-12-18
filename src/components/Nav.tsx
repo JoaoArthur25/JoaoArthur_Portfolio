@@ -22,7 +22,7 @@ export default function Nav() {
 
   return (
     <header className={`nav ${shown ? "nav--shown" : ""}`}>
-      <div className="nav__inner container">
+      <div className="nav__inner">
         <a href="#top" className="nav__brand">
           João Arthur
         </a>

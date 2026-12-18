@@ -11,6 +11,7 @@ const resources = {
         services: "Serviços",
         about: "Sobre",
         contact: "Contato",
+        skip: "Pular para o conteúdo",
       },
       hero: {
         role: "Desenvolvedor full stack e pesquisador em IA",
@@ -124,7 +125,7 @@ const resources = {
         },
         s3: {
           name: "Automação de WhatsApp",
-          phrase: "Atende 24 horas pela API oficial da Meta e passa para uma pessoa.",
+          phrase: "Atende 24 horas pela API oficial da Meta e passa para uma pessoa.",
         },
         s4: {
           name: "Integrações e APIs",
@@ -183,6 +184,7 @@ const resources = {
         services: "Services",
         about: "About",
         contact: "Contact",
+        skip: "Skip to content",
       },
       hero: {
         role: "Full-stack developer and AI researcher",
@@ -204,9 +206,9 @@ const resources = {
         title: "Projects",
         crm: {
           name: "Legal CRM",
-          phrase: "The firm's clients, cases and WhatsApp in one system.",
+          phrase: "The firm’s clients, cases and WhatsApp in one system.",
           f1: "In production since August 2026, with a real client",
-          f2: "WhatsApp on Meta's official API, inside the system itself",
+          f2: "WhatsApp on Meta’s official API, inside the system itself",
           f3: "Continuous deployment and automated daily backups",
           stage1: "Leads",
           stage2: "In progress",
@@ -229,12 +231,12 @@ const resources = {
         },
         bot: {
           name: "WhatsApp Bot",
-          phrase: "Answers the firm's WhatsApp, even after hours.",
+          phrase: "Answers the firm’s WhatsApp, even after hours.",
           f1: "Triages whoever gets in touch",
           f2: "Hands the conversation to a person, on the same number",
           f3: "Official WhatsApp Cloud API",
           msg1: "Hi! I need to talk about my case.",
-          msg2: "Hi! I'm the firm's assistant. Can you tell me briefly what it's about?",
+          msg2: "Hi! I’m the firm’s assistant. Can you tell me briefly what it’s about?",
           msg3: "A person picks up the conversation at 8 a.m.",
           note: "Sample conversation.",
         },
@@ -253,7 +255,7 @@ const resources = {
         tag_kg: "knowledge graphs",
         ic: {
           name: "Undergraduate research",
-          phrase: "AI that shows its source and recognizes when it doesn't know.",
+          phrase: "AI that shows its source and recognizes when it doesn’t know.",
           f1: "UDESC, BDES group, 2026 to 2027",
           f2: "Knowledge graphs and self-corrective RAG",
           f3: "Contributing to a group paper, in preparation",
@@ -263,10 +265,10 @@ const resources = {
           q2: "Which engine does Chess Admin use?",
           a2: "bbpPairings.",
           q3: "Is João Arthur good at chess?",
-          a3: "I don't know. No data on the player.",
+          a3: "I don’t know. No data on the player.",
           source: "Source:",
           no_source: "No source, no answer.",
-          note: "Example with this site's projects. Pick a question.",
+          note: "Example with this site’s projects. Pick a question.",
         },
         llm: {
           name: "AI Service",
@@ -296,7 +298,7 @@ const resources = {
         },
         s3: {
           name: "WhatsApp automation",
-          phrase: "Answers 24/7 on Meta's official API and hands over to a person.",
+          phrase: "Answers 24/7 on Meta’s official API and hands over to a person.",
         },
         s4: {
           name: "Integrations & APIs",
@@ -319,7 +321,7 @@ const resources = {
         cv: "Download résumé",
         cv_file: "/resume-joao-arthur-en.pdf",
         seek: {
-          title: "What I'm looking for",
+          title: "What I’m looking for",
           l1: "An internship in software development or AI engineering.",
           l2: "Starting January 2027.",
           l3: "Brazilian and Portuguese citizen: I can work in the EU without a visa.",
@@ -339,7 +341,7 @@ const resources = {
           system: { label: "System or website", part: "a system or website" },
           research: { label: "AI research", part: "your AI research" },
         },
-        message: "Hi, João Arthur! I'd like to talk about {{trecho}}.",
+        message: "Hi, João Arthur! I’d like to talk about {{trecho}}.",
         whatsapp: "Open in WhatsApp",
         email: "Open in email",
         city: "Joinville, SC, Brazil",

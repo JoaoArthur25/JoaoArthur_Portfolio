@@ -15,8 +15,8 @@ const FOLLOW = 0.35; // graus que a carta gira por px arrastado, enquanto o dedo
 type Naipe = "crm" | "chess";
 // o lado 0 começa na frente; a cor da moldura e do botão é a da carta
 const LADOS: { key: "seek" | "who"; cor: Naipe }[] = [
-  { key: "seek", cor: "crm" },
   { key: "who", cor: "chess" },
+  { key: "seek", cor: "crm" },
 ];
 const LINES = ["l1", "l2", "l3"] as const;
 
@@ -38,7 +38,7 @@ function Face({ cor, back }: { cor: Naipe; back?: boolean }) {
   return (
     <span className={`about-face ${back ? "is-back" : ""}`} style={style} aria-hidden="true">
       <span className="about-art">
-        <img src={profile} alt="" draggable={false} />
+        <img src={profile} alt="" width={800} height={800} loading="lazy" decoding="async" draggable={false} />
       </span>
       <span className="about-tab">
         <span className="about-tab__j">J</span>
