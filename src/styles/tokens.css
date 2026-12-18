@@ -140,6 +140,22 @@
   --figure-photo-y: 0%;
   --figure-drag: 40; /* px de arrasto que viram a carta (About.tsx) */
 
+  /* Rodapé (cartão-postal): selo, papel, picote, carimbo e movimento (celular; no desktop, ver abaixo) */
+  --post-line: 2px; /* tracejado do lugar vazio, linha do endereço e divisória do postal */
+  --post-seal-big: 96px; /* selo no postal */
+  --post-seal-small: 72px; /* selo na cartela */
+  --post-paper: 8px; /* papel branco em volta da arte do selo */
+  --post-perf: 3px; /* raio de cada furo do picote */
+  --post-perf-step: 10px; /* distância entre furos */
+  --post-sheet-w: 260px; /* coluna da cartela, a partir de 1280px */
+  --post-type-step: 22ms; /* uma letra da mensagem (Footer.tsx) */
+  --post-type-delay: 450ms; /* espera antes da primeira letra (Footer.tsx) */
+  --stamp-size: 72px; /* carimbo */
+  --stamp-turn: -12deg; /* giro do carimbo (Footer.tsx) */
+  --stamp-from: 1.4; /* escala de onde o carimbo cai até 1 (Footer.tsx) */
+  --stamp-dur: 250ms; /* linear (Footer.tsx) */
+  --stamp-delay: 200ms; /* (Footer.tsx) */
+
   /* Janelas da Pesquisa: grafo e núcleos */
   --graph-min-h: 240px;
   --graph-line: 2px;
@@ -189,5 +205,8 @@
     --tech-pull-x: 12px;
     --tech-gap-cols: 24px;
     --figure-w: 380px;
+    --post-seal-big: 148px;
+    --post-seal-small: 96px;
+    --stamp-size: 112px;
   }
 }
